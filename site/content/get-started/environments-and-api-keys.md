@@ -16,6 +16,8 @@ Create keys in the dashboard under the project's client keys. The key decides th
 
 A third token, `tal_mon_…`, is a stored monitor check-in token. Official SDKs refuse it as an init key (they disable Talaria instead of sending). Cron check-ins that the SiteHost installer writes use that token only against `POST /v1/check-ins`.
 
+Organisation tokens (`tal_org_<cell>_…`) are minted under **Org settings → API tokens**. They authenticate the control-plane REST API on `https://api.newtalaria.com/api/v1`, not ingest. See [REST API](/reference/rest-v1/).
+
 ## What each key can do
 
 - **Ingest** (errors, spans, analytics) works with a publishable or a secret key that has the matching write scope.
