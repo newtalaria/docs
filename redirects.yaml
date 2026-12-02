@@ -112,6 +112,7 @@ redirects:
   - { from: /features/releases, to: /guides/releases/ }
   - { from: /features/runtime, to: /guides/runtime/ }
   - { from: /reference/openapi, to: /reference/openapi/ }
+  - { from: /reference/rest-v1, to: /reference/rest-v1/ }
   - { from: /reference/errors, to: /reference/errors/ }
   - { from: /reference/mcp-tools, to: /reference/mcp-tools/ }
   - { from: /reference/sdk-config, to: /reference/sdk-config/ }

@@ -14,7 +14,7 @@ sources:
     sha: 266d4d678
   public_openapi:
     url: https://api.newtalaria.com/api/v1/openapi.json
-    sha256: 57592b1a2b7271b858ea096728d9c2566c41e69b28a57d791f01ea1c3ddf7956
+    sha256: 4376f89aba5016bcfaba5de3b96746c762f965f8ea917cb5fec066e835ebc64e
   cli:
     repo: dunatron/new_talaria
     path: cli/internal/cmd
