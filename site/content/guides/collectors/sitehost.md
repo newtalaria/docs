@@ -7,7 +7,7 @@ order: 50
 
 Forward logs from a SiteHost PHP container to Talaria with an **in-container** OpenTelemetry Collector under supervisord. Run the collector inside the container; a sidecar container cannot read `/container/logs`.
 
-The supported baseline is below. Export defaults to OTLP/HTTP on port 443; [OTLP/gRPC](/guides/collectors/otlp-grpc/) is opt-in (`talaria init --protocol grpc`). For the verification record, image assumptions, and limits, see the [SiteHost case study](/guides/collectors/sitehost-case-study/).
+The supported baseline is below. Export defaults to OTLP/HTTP on port 443; [OTLP/gRPC](/guides/collectors/otlp-grpc/) is opt-in (`talaria collector init --protocol grpc`). For the verification record, image assumptions, and limits, see the [SiteHost case study](/guides/collectors/sitehost-case-study/).
 
 ## Supported baseline
 

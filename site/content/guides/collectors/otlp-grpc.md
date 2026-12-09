@@ -5,7 +5,7 @@ section: guides
 order: 35
 ---
 
-OTLP/gRPC is **opt-in**. Collector templates and `talaria init` default to [OTLP/HTTP](/guides/collectors/otlp/). Use gRPC when you already run an `otlp` exporter and want protobuf over HTTP/2 without path-based HTTP routes.
+OTLP/gRPC is **opt-in**. Collector templates and `talaria collector init` default to [OTLP/HTTP](/guides/collectors/otlp/). Use gRPC when you already run an `otlp` exporter and want protobuf over HTTP/2 without path-based HTTP routes.
 
 ## Endpoint
 
@@ -17,7 +17,7 @@ ingest-nz1.newtalaria.com:443
 
 Other cells: `ingest-<cell>.newtalaria.com:443`. The CLI derives this from your OTLP base URL (`https://ingest-<cell>.newtalaria.com/otlp`) by dropping the `/otlp` path.
 
-On the VPS, the ingest process listens for OTLP/gRPC on **:4317** (`TALARIA_OTLP_GRPC_PORT`, plaintext h2c). nginx terminates TLS on 443 and `grpc_pass`es to that listener. You do not connect to :4317 from the public internet unless you run a custom, non-proxied hostname.
+On the VPS, the ingest process listens for OTLP/gRPC on **:4317** (`TALARIA_OTLP_GRPC_PORT`, plaintext h2c). nginx terminates TLS on 443 and forwards to that listener with `grpc_pass`. You do not connect to :4317 from the public internet unless you run a custom, non-proxied hostname.
 
 Standard OTLP collector services:
 
@@ -41,7 +41,7 @@ Never commit a real key. Generated configs use `${env:TALARIA_API_KEY}`.
 Set protocol when you create or refresh `talaria.yaml`:
 
 ```bash
-talaria init --protocol grpc --endpoint https://ingest-nz1.newtalaria.com/otlp
+talaria collector init --protocol grpc --endpoint https://ingest-nz1.newtalaria.com/otlp
 ```
 
 Or in `talaria.yaml`:

@@ -45,6 +45,10 @@ Issues and events: `search_issues`, `get_issue`, `get_investigation`, `update_is
 
 Releases, traces, logs, metrics, flags, monitors: `list_releases`, `get_release`, `query`, `describe_fields`, `get_trace`, `list_suspect_spans`, `list_database_queries`, `run_report`, `save_report`, `list_feature_flags`, `get_feature_flag`, `set_feature_flag_off`, `set_feature_flag_percent`, `list_monitors`, `list_monitor_runs`, `get_log`, `list_agent_runs`.
 
+Incidents and on-call: `list_incidents`, `get_incident`, `ack_incident`, `resolve_incident`, `add_incident_note`, `who_is_on_call`.
+
+LLM calls: `search_llm_calls`, `get_llm_conversation`, `llm_cost_summary`.
+
 Resources include `talaria://docs/{path}`, `talaria://setup/recipes/{stack}`, `talaria://project/{id}/setup`, and `talaria://issue/{issueId}`.
 
 Protocol versions advertised: `2026-07-28`, `2025-11-25`, `2025-06-18`, `2025-03-26`.

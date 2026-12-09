@@ -114,7 +114,7 @@ Writes are audited. Write routes also require that the token still has a creator
 
 ## Query
 
-`POST /api/v1/query` runs a [QuerySpec](https://api.newtalaria.com/api/v1/openapi.json) against ClickHouse with server-enforced org and project scope. Optional `search` is parsed into filters and **AND**ed with `filter` when both are set. Responses include rows and an opaque `cursor` for the next page.
+`POST /api/v1/query` runs a [QuerySpec](/reference/openapi/) against ClickHouse with server-enforced org and project scope. Optional `search` is parsed into filters and **AND**ed with `filter` when both are set. Responses include rows and an opaque `cursor` for the next page.
 
 `POST /api/v1/query/sql` accepts one guarded `SELECT` or `WITH … SELECT` over envelope tables (`spans`, `events`, `logs`, `metric_series`, and others documented in the guide). Named parameters use `{name:Type}` placeholders in `sql` and a `params` object in the body.
 

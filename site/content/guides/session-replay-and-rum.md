@@ -43,7 +43,7 @@ Project settings (and MCP `update_project_settings` with `mcp:setup`) set **`rep
 | Replay list | `/o/{org}/explore/replays` |
 | Session replay viewer | `/o/{org}/explore/replays/{sessionId}` |
 | Replays for one issue | `/o/{org}/issues/{issueId}/replays` |
-| Session from analytics | `/o/{org}/explore/analytics/sessions/{projectId}/{sessionId}` |
+| Session from analytics | `/o/{org}/insights/analytics/sessions/{projectId}/{sessionId}` |
 
 `{sessionId}` is the envelope **`session_id`** stored on events and spans. The replay list row links with the same id when present.
 
@@ -69,8 +69,6 @@ On each replay segment (shared rrweb JSON), the server redacts:
 - Private nodes and drop-rule matches
 
 Dropped content is replaced with **`redacted by rule`**. Stored replays set `redactedByRule` when a rule matched; the dashboard shows a **Redacted by rule** badge.
-
-Server-side ingest behaviour is covered by tests in the Talaria server repo; per-SDK client recorder defaults are tracked separately — treat unverified client cells as “follow sdk-config fail-safe defaults” until that SDK is measured in-repo.
 
 Shorter **`replayRetentionDays`** than plan retention is supported. Operators can delete one recording from the dashboard, which removes object-store segments and derived heatmap rows for that session.
 
