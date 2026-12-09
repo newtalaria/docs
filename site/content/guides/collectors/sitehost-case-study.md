@@ -30,7 +30,7 @@ That image is the **supported baseline**. Other organisation images, and outboun
 
 ## Limits
 
-- OTLP is **HTTP only** (protobuf or JSON, gzip allowed). There is no gRPC ingest.
+- Verified export is **OTLP/HTTP** (protobuf or JSON, gzip allowed) on port 443. Opt-in OTLP/gRPC is documented in [OTLP/gRPC](/guides/collectors/otlp-grpc/) but is not part of this SiteHost verification record.
 - Endpoint: `https://ingest-nz1.newtalaria.com/otlp` (or `https://ingest-<cell>.newtalaria.com/otlp` for another cell). See [OTLP/HTTP](/guides/collectors/otlp/) and the [OTLP reference](/reference/otlp/).
 - Uncompressed bodies larger than **6 MiB** receive `413`.
 

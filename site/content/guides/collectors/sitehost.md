@@ -7,7 +7,7 @@ order: 50
 
 Forward logs from a SiteHost PHP container to Talaria with an **in-container** OpenTelemetry Collector under supervisord. Run the collector inside the container; a sidecar container cannot read `/container/logs`.
 
-The supported baseline is below. OTLP is HTTP only (no gRPC). Egress is port 443. For the verification record, image assumptions, and limits, see the [SiteHost case study](/guides/collectors/sitehost-case-study/).
+The supported baseline is below. Export defaults to OTLP/HTTP on port 443; [OTLP/gRPC](/guides/collectors/otlp-grpc/) is opt-in (`talaria init --protocol grpc`). For the verification record, image assumptions, and limits, see the [SiteHost case study](/guides/collectors/sitehost-case-study/).
 
 ## Supported baseline
 
@@ -19,7 +19,7 @@ The supported image is **Ubuntu 24.04**, **PHP 8.2**, **Apache**, and **supervis
 - A project **secret** key with `logs:write`, set only as a container environment variable (`tal_sk_<env>_<cell>_…`). Restart the container after changing env vars
 - The `talaria/silverstripe` package if you want the SiteHost installer and optional probe (`composer require talaria/silverstripe:^3.0`, current release **3.0.3**)
 
-OTLP is HTTP only (protobuf or JSON, gzip allowed). There is no gRPC ingest. Egress is **443** to `https://ingest-nz1.newtalaria.com/otlp` (or `https://ingest-<cell>.newtalaria.com/otlp` for another cell).
+The sitehost installer path uses OTLP/HTTP (protobuf or JSON, gzip allowed) on egress port **443** to `https://ingest-nz1.newtalaria.com/otlp` (or `https://ingest-<cell>.newtalaria.com/otlp` for another cell). For opt-in OTLP/gRPC on 443, see [OTLP/gRPC](/guides/collectors/otlp-grpc/).
 
 ## Install
 
