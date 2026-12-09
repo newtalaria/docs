@@ -23,10 +23,13 @@ Install the CLI from [get.newtalaria.com/cli](https://get.newtalaria.com/cli), t
 
 ```bash
 curl -fsSL https://get.newtalaria.com/cli | sh
+talaria login
 talaria init
 ```
 
-`talaria verify` probes ingest, or starts the app and waits for the first event.
+`talaria login` prints a short code and opens the approval page in your browser; approve it there. The CLI never asks for a password. `talaria init` shows a diff of the files it will change, then writes a project key to `.env` (never printed). Node projects can be ESM or CommonJS.
+
+`talaria verify` probes ingest, or starts the app and waits for the first event. After the first event, set up [an alert rule](/guides/alerts/), a [status page](/guides/status-pages/), and an [on-call schedule](/guides/on-call-and-incidents/).
 
 ## 3. Agent
 
