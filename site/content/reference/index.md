@@ -10,7 +10,7 @@ order: 10
 - [Organisation REST API](/reference/openapi/) — OpenAPI document and org-token routes on `api.newtalaria.com`
 - [REST API](/reference/rest-v1/) — scopes, idempotency, `If-Match`, and write routes for projects, alerts, monitors, and API keys
 - [Error types](/reference/errors/) — RFC 9457 `code` and `type` anchors
-- [MCP tools](/reference/mcp-tools/) — the current server export (47 tools)
+- [MCP tools](/reference/mcp-tools/) — the current server export (54 tools)
 - [SDK configuration options](/reference/sdk-config/) — init options for JS, PHP, Dart, and Flutter
 - [Environments and API keys](/get-started/environments-and-api-keys/) — key kinds and scopes
 - [MCP clients](/agents/mcp/) — how to connect a coding agent

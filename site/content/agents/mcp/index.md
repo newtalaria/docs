@@ -7,7 +7,7 @@ order: 40
 
 MCP uses **OAuth** or a **personal token** from **Settings › Integrations**. API keys (`tal_pk_…` or `tal_sk_…`) never work on `/mcp`. A personal token lasts 30 days, 90 days, or until you revoke it. Treat it as a secret. Install scopes are `mcp:read mcp:setup mcp:operate`; `mcp:keys` is off by default (add it only when the agent must handle secret or collector keys).
 
-The generated catalogue of the current server export is [MCP tools](/reference/mcp-tools/) (47 tools). Hosted URL: `https://api.newtalaria.com/mcp`. Transport is Streamable HTTP. The default protocol is `2026-07-28`. The dashboard and these snippets use the read-only project-scoped URL:
+The generated catalogue of the current server export is [MCP tools](/reference/mcp-tools/) (54 tools). Hosted URL: `https://api.newtalaria.com/mcp`. Transport is Streamable HTTP. The default protocol is `2026-07-28`. The dashboard and these snippets use the read-only project-scoped URL:
 
 ```
 https://api.newtalaria.com/mcp/{org}/{project}?readonly=true
@@ -41,9 +41,9 @@ Docs and connection: `search_docs`, `get_doc`, `get_connection`, `switch_organiz
 
 Setup: `list_projects`, `get_project`, `update_project_settings`, `create_api_key`, `setup_project`, `send_test_event`, `get_setup_plan`, `get_setup`, `report_setup_progress`.
 
-Issues and events: `search_issues`, `get_issue`, `get_investigation`, `update_issue_status`, `add_issue_comment`, `create_github_issue`, `link_github_issue`, `list_issue_links`, `unlink_github_issue`, `verify_fix`, `list_suspect_commits`, `search_events`, `wait_for_event`, `get_event`, `get_replay`, `get_source_context`.
+Issues and events: `search_issues`, `get_issue`, `get_investigation`, `update_issue_status`, `add_issue_comment`, `create_github_issue`, `link_github_issue`, `list_issue_links`, `unlink_github_issue`, `verify_fix`, `list_suspect_commits`, `query`, `wait_for_event`, `get_event`, `get_replay`, `get_source_context`.
 
-Releases, traces, logs, metrics, flags, monitors: `list_releases`, `get_release`, `search_traces`, `get_trace`, `list_suspect_spans`, `list_database_queries`, `run_report`, `save_report`, `list_feature_flags`, `get_feature_flag`, `set_feature_flag_off`, `set_feature_flag_percent`, `list_monitors`, `list_monitor_runs`, `search_logs`, `get_log`, `search_metrics`, `list_agent_runs`.
+Releases, traces, logs, metrics, flags, monitors: `list_releases`, `get_release`, `query`, `describe_fields`, `get_trace`, `list_suspect_spans`, `list_database_queries`, `run_report`, `save_report`, `list_feature_flags`, `get_feature_flag`, `set_feature_flag_off`, `set_feature_flag_percent`, `list_monitors`, `list_monitor_runs`, `get_log`, `list_agent_runs`.
 
 Resources include `talaria://docs/{path}`, `talaria://setup/recipes/{stack}`, `talaria://project/{id}/setup`, and `talaria://issue/{issueId}`.
 
