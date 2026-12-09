@@ -166,3 +166,39 @@ redirects:
   - { from: /sdk/silverstripe/releases, to: /sdk/silverstripe/releases/ }
   - { from: /sdk/silverstripe/fail-safe, to: /sdk/silverstripe/fail-safe/ }
   - { from: /sdk/silverstripe/troubleshooting, to: /sdk/silverstripe/troubleshooting/ }
+  # v2 module guides, collector quickstarts, and retired slugs (M8.2).
+  - { from: /guides/analytics, to: /guides/analytics/ }
+  - { from: /guides/feature-flags, to: /guides/feature-flags/ }
+  - { from: /guides/status-pages, to: /guides/status-pages/ }
+  - { from: /guides/on-call-and-incidents, to: /guides/on-call-and-incidents/ }
+  - { from: /guides/on-call, to: /guides/on-call-and-incidents/ }
+  - { from: /guides/llm-observability, to: /guides/llm-observability/ }
+  - { from: /guides/session-replay-and-rum, to: /guides/session-replay-and-rum/ }
+  - { from: /guides/query-language, to: /guides/query-language/ }
+  - { from: /guides/collectors, to: /guides/collectors/ }
+  - { from: /guides/collectors/otlp, to: /guides/collectors/otlp/ }
+  - { from: /guides/collectors/otlp-grpc, to: /guides/collectors/otlp-grpc/ }
+  - { from: /guides/collectors/dotnet, to: /guides/collectors/dotnet/ }
+  - { from: /guides/collectors/go, to: /guides/collectors/go/ }
+  - { from: /guides/collectors/java, to: /guides/collectors/java/ }
+  - { from: /guides/collectors/python, to: /guides/collectors/python/ }
+  - { from: /guides/collectors/fastapi, to: /guides/collectors/fastapi/ }
+  - { from: /guides/collectors/sitehost-case-study, to: /guides/collectors/sitehost-case-study/ }
+  - { from: /guides/trace-your-ai-app, to: /guides/llm-observability/ }
+  - { from: /guides/trace-ai, to: /guides/llm-observability/ }
+  - { from: /guides/gen-ai, to: /guides/llm-observability/ }
+  - { from: /guides/ai-traces, to: /guides/llm-observability/ }
+  - { from: /guides/replay-and-privacy, to: /guides/session-replay-and-rum/ }
+  - { from: /guides/opentelemetry, to: /guides/collectors/ }
+  - { from: /guides/logs-and-metrics, to: /guides/collectors/otlp/ }
+  - { from: /guides/fix-an-issue-with-an-agent, to: /agents/triage-issues/ }
+  - { from: /guides/fix-an-error-with-your-agent, to: /agents/triage-issues/ }
+  - { from: /guides/grpc, to: /guides/collectors/otlp-grpc/ }
+  - { from: /guides/otlp-grpc, to: /guides/collectors/otlp-grpc/ }
+  - { from: /reference/query-language, to: /guides/query-language/ }
+  - { from: /features/status-pages, to: /guides/status-pages/ }
+  - { from: /features/on-call, to: /guides/on-call-and-incidents/ }
+  - { from: /features/on-call-and-incidents, to: /guides/on-call-and-incidents/ }
+  - { from: /features/llm-observability, to: /guides/llm-observability/ }
+  - { from: /features/session-replay, to: /guides/session-replay-and-rum/ }
+  - { from: /features/session-replay-and-rum, to: /guides/session-replay-and-rum/ }
