@@ -1,3 +1,3 @@
 ```bash
-npm install @newtalaria/browser
+npm install @newtalaria/browser@dev
 ```

@@ -10,8 +10,10 @@ order: 40
 ## Install
 
 ```bash
-npm install @newtalaria/nextjs
+npm install @newtalaria/nextjs@dev
 ```
+
+Until GA the JavaScript SDKs ship on the `dev` channel. `@dev` installs the newest dev build (`0.7.0-dev.N`), and `latest` stays on the 0.6 line. To pin a build, use the exact version, for example `@newtalaria/nextjs@0.7.0-dev.3`.
 
 ## Initialise
 

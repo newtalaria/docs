@@ -36,7 +36,7 @@ Only organisation admins can create or revoke tokens (`manageOrgSettings`). Crea
 
 ## Pagination and filters
 
-List routes take a signed `cursor` and `limit` (default 50, max 100). Filters are the same bounded keys as the MCP search tools. There is no raw SQL.
+List routes take a signed `cursor` and `limit` (default 50, max 100). Filters are the same bounded keys as the MCP list tools. Structured queries and guarded read-only SQL use the [query routes](#query) instead.
 
 ## Idempotency
 
@@ -68,6 +68,10 @@ Read (a `read` or `read:project:<uuid>` token):
 | GET | `/api/v1/traces` | `projectId`, `errorsOnly`, `route`, `from`, `to`, `environment`, `cursor`, `limit` |
 | GET | `/api/v1/logs` | `projectId`, `q`, `traceId`, `serviceName`, `environment`, `severity`, `from`, `to`, `cursor`, `limit` |
 | GET | `/api/v1/metrics` | `projectId`, `name`, `aggregation`, `from`, `to`, `environment`, `cursor`, `limit` |
+| POST | `/api/v1/query` | Body: QuerySpec (`signal`, `time`, optional `search`, `filter`, aggregations, `limit` max 1000, `cursor`) |
+| POST | `/api/v1/query/explain` | Body: QuerySpec; compiled SQL only |
+| POST | `/api/v1/query/sql` | Body: `{ "sql", "params"? }` — single read-only `SELECT` on allow-listed envelope tables |
+| GET | `/api/v1/query/fields` | Required `signal`; columns, aggregations, and search syntax (MCP `describe_fields` equivalent) |
 | GET | `/api/v1/reports` | Organisation saved reports |
 | GET | `/api/v1/reports/{reportId}` | One saved report |
 | POST | `/api/v1/reports/run` | AN0 `ReportSpec` (`signal` + `projectId` + the same filters) |
@@ -107,6 +111,16 @@ Write (a `write` or `write:project:<uuid>` token; creating a project needs org-w
 | DELETE | `/api/v1/projects/{projectId}/api-keys/{apiKeyId}` | `If-Match` required. 204 |
 
 Writes are audited. Write routes also require that the token still has a creator user (the admin who minted it).
+
+## Query
+
+`POST /api/v1/query` runs a [QuerySpec](/reference/openapi/) against ClickHouse with server-enforced org and project scope. Optional `search` is parsed into filters and **AND**ed with `filter` when both are set. Responses include rows and an opaque `cursor` for the next page.
+
+`POST /api/v1/query/sql` accepts one guarded `SELECT` or `WITH … SELECT` over envelope tables (`spans`, `events`, `logs`, `metric_series`, and others documented in the guide). Named parameters use `{name:Type}` placeholders in `sql` and a `params` object in the body.
+
+`GET /api/v1/query/fields?signal=logs` (and the same signal enum as QuerySpec) returns allow-listed columns, aggregations, group-by fields, attribute keys, and search grammar hints.
+
+Query routes use the same bearer and 60 requests per minute limit as other org API reads. Search grammar, SQL rules, validation codes, and MCP recipes are in [Query language](/guides/query-language/).
 
 ## Monitors
 
@@ -153,6 +167,7 @@ Errors are `application/problem+json` (RFC 9457), same as ingest `/v1`. Branch o
 
 ## Related
 
+- [Query language](/guides/query-language/) — search grammar, read-only SQL, and agent recipes
 - [Organisation REST API](/reference/openapi/) — generated route table from the public OpenAPI document
 - [Ingest API](/reference/ingest-api/) — project keys and `/v1` routes, including `POST /v1/deploys`
 - [Releases](/guides/releases/) — record a deploy from CI

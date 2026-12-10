@@ -49,7 +49,7 @@ PHP 8.1 or newer.
 ### 1. Quick setup
 
 ```bash
-composer require talaria/talaria:^3.0
+composer require talaria/talaria:dev-main
 ```
 
 ```php
@@ -77,7 +77,7 @@ The key decides the environment. Leave `TALARIA_URL` unset: the SDK sends to `ht
 ### 2. Install
 
 ```bash
-composer require talaria/talaria:^3.0
+composer require talaria/talaria:dev-main
 ```
 
 ### 3. Initialization

@@ -13,7 +13,7 @@ Point the exporter at `https://ingest-nz1.newtalaria.com/otlp` with `http/protob
 
 Enable logs and metrics in [project settings](/get-started/project-settings/) if they are off. Then open **Logs** and **Performance** in the [dashboard](https://one.newtalaria.com), and filter by `service.name`.
 
-MCP can search logs with `search_logs` after you [connect](/agents/mcp/).
+MCP can list logs with `query` (`signal: logs`) and load a row with `get_log` after you [connect](/agents/mcp/).
 
 ## Alerts
 
