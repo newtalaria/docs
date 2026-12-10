@@ -17,7 +17,7 @@ The supported image is **Ubuntu 24.04**, **PHP 8.2**, **Apache**, and **supervis
 
 - A SiteHost PHP container that matches the baseline
 - A project **secret** key with `logs:write`, set only as a container environment variable (`tal_sk_<env>_<cell>_…`). Restart the container after changing env vars
-- The `talaria/silverstripe` package if you want the SiteHost installer and optional probe (`composer require talaria/silverstripe:^3.0`, current release **3.0.3**)
+- The `talaria/silverstripe` package if you want the SiteHost installer and optional probe (`composer require talaria/silverstripe:dev-main talaria/talaria:dev-main`, current release **3.0.3**)
 
 The sitehost installer path uses OTLP/HTTP (protobuf or JSON, gzip allowed) on egress port **443** to `https://ingest-nz1.newtalaria.com/otlp` (or `https://ingest-<cell>.newtalaria.com/otlp` for another cell). For opt-in OTLP/gRPC on 443, see [OTLP/gRPC](/guides/collectors/otlp-grpc/).
 

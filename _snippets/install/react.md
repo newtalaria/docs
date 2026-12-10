@@ -1,3 +1,3 @@
 ```bash
-npm install @newtalaria/react
+npm install @newtalaria/react@dev
 ```

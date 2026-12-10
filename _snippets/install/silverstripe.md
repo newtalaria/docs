@@ -1,3 +1,3 @@
 ```bash
-composer require talaria/silverstripe:^3.0
+composer require talaria/silverstripe:dev-main talaria/talaria:dev-main
 ```

@@ -1,3 +1,3 @@
 ```bash
-npm install @newtalaria/node
+npm install @newtalaria/node@dev
 ```
