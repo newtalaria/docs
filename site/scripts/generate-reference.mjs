@@ -238,6 +238,7 @@ const SDK_PACKAGES = [
   // [source, package, heading, page]
   ["sdk_js", "@newtalaria/browser", "Browser, React and Next.js client", "/sdk/javascript/configuration/"],
   ["sdk_js", "@newtalaria/node", "Node.js and Next.js server", "/sdk/javascript/node/configuration/"],
+  ["sdk_js", "@newtalaria/nextjs/edge", "Next.js edge runtime", "/sdk/javascript/nextjs/configuration/"],
   ["sdk_php", "talaria/talaria", "PHP, Laravel and Silverstripe", "/sdk/php/configuration/"],
   ["sdk_dart", "talaria", "Dart, Flutter and Serverpod", "/sdk/dart/configuration/"],
 ];

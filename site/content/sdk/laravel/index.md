@@ -55,6 +55,8 @@ Errors are on from init. Tracing, analytics and sampling follow [project setting
 
 Queue, HTTP client, database and Octane integrations are on by default.
 
+Feature flags: `Talaria::flags()->boolVariation('checkout-v2', false)` on the facade. To filter more fields than the built-in scrubber (passwords, tokens, secrets, cookies, card fields), set `TALARIA_SCRUB_FIELDS=customer_ref,ird_number` (or `scrub_fields` in `config/talaria.php`).
+
 ## Keys
 
 Use a secret `tal_sk_…` key from `TALARIA_API_KEY` and never ship it to a browser or app. Make one key per environment (for example `dev` and `prod`); the key decides the environment, so there is no `environment` option. On a local stack or a self-hosted cell, set `url` (or `TALARIA_URL`) to its ingest origin: the key alone points at Talaria Cloud. See [environments and API keys](/get-started/environments-and-api-keys/).

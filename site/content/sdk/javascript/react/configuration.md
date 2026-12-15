@@ -24,7 +24,7 @@ order: 31
 | `ignoreUrls` | `(string \| RegExp)[]` |  |  | Drop events when a stack frame URL matches. Secondary to `ignoreErrors`. |
 | `inAppAllowUrls` | `(string \| RegExp)[]` |  |  | Path substrings or RegExps that force stack frames `inApp: true` (checked after built-in denies / denyUrls). |
 | `inAppDenyUrls` | `(string \| RegExp)[]` |  |  | Path substrings or RegExps that force stack frames `inApp: false`. |
-| `inAppOrigins` | `string[]` |  |  | Extra origins treated as app code for `inApp` (exact origin strings). Same-origin (`window.location.origin`) is always included. Example: `['https://cdn.example.com']` for CDN-hosted app bundles. |
+| `inAppOrigins` | `string[]` |  |  |  |
 | `inlineStylesheet` | `boolean` | `false` |  | Embed accessible stylesheet rules into the snapshot (rrweb `inlineStylesheet`). Default `false` (smaller payloads; player re-fetches public CSS hrefs). Enable for auth-gated UIs (e.g. CMS admin) so same-origin CSS is captured while logged in. Cross-origin sheets without CORS still cannot be inlined. |
 | `loggers` | `Record&lt;string, LoggerPreset>` |  |  | Named logger presets for `Talaria.logger('name')` / `Talaria.logger({ name, ... })`. |
 | `maskAllInputs` | `boolean` | `true` |  | Passed to rrweb until a policy document replaces it. Default `true`. |
@@ -34,12 +34,13 @@ order: 31
 | `release` | `string` |  | TALARIA_RELEASE |  |
 | `remoteConfig` | `boolean` | `true` |  | Fetch the project policy (sampling, tracing, analytics). `false` skips the fetch and the SDK sends errors only. Default `true`. |
 | `replaysErrorAfterMs` | `number` | `15000` |  | How long to keep uploading after an error-sample hit (ms). - Default `15000` (~15s): cheap error clip, then finish and return to buffer mode. - `0`: Sentry-like — continue until the 5-minute max duration or page unload. |
+| `scrubFields` | `string[]` | `[]` |  | Extra key names whose values are replaced with `[Filtered]` in tags, extra and breadcrumb data, on top of the built-in list (password, token, secret, authorization, cookie, card fields…). Case and separators are ignored and a key that ends with a name matches. Default `[]`. |
 | `serviceName` | `string` | `browser` |  | `service.name` on events and spans (C09). Default `browser`. |
 | `tags` | `Record&lt;string, string>` |  |  | Tags merged into every captured event (per-call tags win on key conflict). |
 | `url` | `string` |  | TALARIA_URL | Ingest origin override. When omitted, the SDK derives `https://ingest-&lt;cell>.newtalaria.com` from the `tal_pk_` key. |
 | `userId` | `string` |  |  | Optional app user id attached to events / replay start. |
 
-Generated from `sdk-options.json` in [newtalaria/talaria-js-sdk](https://github.com/newtalaria/talaria-js-sdk/blob/96c68dbc0bf71e56c13034711da31d1dbfdedc9c/sdk-options.json).
+Generated from `sdk-options.json` in [newtalaria/talaria-js-sdk](https://github.com/newtalaria/talaria-js-sdk/blob/04d5f4aa8725b26d48fefcf0dfcda3645fb8a9ce/sdk-options.json).
 <!-- /generated:sdk-options -->
 
 Call `Talaria.init` once with a publishable key, the same way as the [browser SDK](/sdk/javascript/configuration/). Then wrap the tree in `ErrorBoundary` and pass `reactErrorHandler()` to `createRoot`'s `onUncaughtError` on React 19.

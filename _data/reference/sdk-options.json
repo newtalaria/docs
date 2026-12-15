@@ -4,7 +4,7 @@
   "sources": {
     "sdk_js": {
       "repo": "newtalaria/talaria-js-sdk",
-      "sha": "96c68dbc0bf71e56c13034711da31d1dbfdedc9c",
+      "sha": "04d5f4aa8725b26d48fefcf0dfcda3645fb8a9ce",
       "schemaVersion": 1,
       "generatedBy": "scripts/sdk-options.mjs",
       "packages": {
@@ -130,7 +130,7 @@
               "required": false,
               "default": null,
               "env": null,
-              "description": "Extra origins treated as app code for `inApp` (exact origin strings). Same-origin (`window.location.origin`) is always included. Example: `['https://cdn.example.com']` for CDN-hosted app bundles."
+              "description": ""
             },
             {
               "name": "inlineStylesheet",
@@ -203,6 +203,14 @@
               "default": "15000",
               "env": null,
               "description": "How long to keep uploading after an error-sample hit (ms). - Default `15000` (~15s): cheap error clip, then finish and return to buffer mode. - `0`: Sentry-like — continue until the 5-minute max duration or page unload."
+            },
+            {
+              "name": "scrubFields",
+              "type": "string[]",
+              "required": false,
+              "default": "[]",
+              "env": null,
+              "description": "Extra key names whose values are replaced with `[Filtered]` in tags, extra and breadcrumb data, on top of the built-in list (password, token, secret, authorization, cookie, card fields…). Case and separators are ignored and a key that ends with a name matches. Default `[]`."
             },
             {
               "name": "serviceName",
@@ -347,12 +355,90 @@
               "description": "Abort a single ingest request after this many ms. Default 10000."
             },
             {
+              "name": "scrubFields",
+              "type": "string[]",
+              "required": false,
+              "default": "[]",
+              "env": null,
+              "description": "Extra key names whose values are replaced with `[Filtered]` in tags, extra and breadcrumb data, on top of the built-in list (password, token, secret, authorization, cookie, card fields…). Case and separators are ignored and a key that ends with a name matches. Default `[]`."
+            },
+            {
               "name": "serviceName",
               "type": "string",
               "required": false,
               "default": null,
               "env": "TALARIA_SERVICE_NAME",
               "description": "`service.name` on spans. Falls back to `TALARIA_SERVICE_NAME`, `OTEL_SERVICE_NAME`, then `node`."
+            },
+            {
+              "name": "tags",
+              "type": "Record<string, string>",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": ""
+            },
+            {
+              "name": "url",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "env": "TALARIA_URL",
+              "description": "Ingest origin. When omitted, the SDK derives `https://ingest-<cell>.newtalaria.com` from the API key. A `self` cell requires this or `TALARIA_URL`."
+            },
+            {
+              "name": "userId",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": ""
+            }
+          ]
+        },
+        "@newtalaria/nextjs/edge": {
+          "version": "0.6.1",
+          "role": "edge",
+          "options": [
+            {
+              "name": "apiKey",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "env": "TALARIA_API_KEY",
+              "description": "`tal_pk_…` in the browser, `tal_sk_…` on the server. Node also reads `TALARIA_API_KEY` when this is omitted."
+            },
+            {
+              "name": "commitSha",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "env": "TALARIA_COMMIT_SHA",
+              "description": ""
+            },
+            {
+              "name": "release",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "env": "TALARIA_RELEASE",
+              "description": ""
+            },
+            {
+              "name": "scrubFields",
+              "type": "string[]",
+              "required": false,
+              "default": "[]",
+              "env": null,
+              "description": "Extra key names whose values are replaced with `[Filtered]` in tags, extra and breadcrumb data, on top of the built-in list (password, token, secret, authorization, cookie, card fields…). Case and separators are ignored and a key that ends with a name matches. Default `[]`."
+            },
+            {
+              "name": "serviceName",
+              "type": "string",
+              "required": false,
+              "default": "unset",
+              "env": "TALARIA_SERVICE_NAME",
+              "description": "Service name on edge events (the `service` tag). Falls back to `TALARIA_SERVICE_NAME`, then `OTEL_SERVICE_NAME`. Default unset."
             },
             {
               "name": "tags",
@@ -387,13 +473,14 @@
         },
         "@newtalaria/nextjs": {
           "client": "@newtalaria/browser",
-          "server": "@newtalaria/node"
+          "server": "@newtalaria/node",
+          "edge": "@newtalaria/nextjs/edge"
         }
       }
     },
     "sdk_php": {
       "repo": "newtalaria/talaria-php-sdk",
-      "sha": "4021c9751e3654a46a2aa181c4c51e3620bd6d10",
+      "sha": "48a5debfd94287716b2667749f158c977e18424b",
       "schemaVersion": 1,
       "generatedBy": "scripts/sdk-options.php",
       "packages": {
@@ -488,6 +575,14 @@
               "default": "[]",
               "env": null,
               "description": "Drop events from matching request URLs."
+            },
+            {
+              "name": "scrubFields",
+              "type": "list<string>",
+              "required": false,
+              "default": "[]",
+              "env": null,
+              "description": "Extra key names whose values become [Filtered] in tags, extra and breadcrumbs, on top of the built-in list. Case and separators are ignored; a key that ends with a name matches."
             },
             {
               "name": "maxBatchSize",
@@ -589,6 +684,11 @@
               "expression": "env('TALARIA_MIN_LEVEL', 'warning')"
             },
             {
+              "key": "scrub_fields",
+              "env": "TALARIA_SCRUB_FIELDS",
+              "expression": "array_values(array_filter(array_map('trim', explode(',', (string) env('TALARIA_SCRUB_FIELDS', '')))))"
+            },
+            {
               "key": "identify_users",
               "env": "TALARIA_IDENTIFY_USERS",
               "expression": "filter_var(env('TALARIA_IDENTIFY_USERS', true), FILTER_VALIDATE_BOOLEAN)"
@@ -619,7 +719,7 @@
     },
     "sdk_dart": {
       "repo": "dunatron/talaria-dart-sdk",
-      "sha": "99be53bcb180e4825ea2cdb86a7b741c97b9a677",
+      "sha": "f96397f532fec88658ec886a90beb6be462d649a",
       "schemaVersion": 1,
       "generatedBy": "tool/sdk_options.dart",
       "packages": {
@@ -762,6 +862,22 @@
               "default": "memory",
               "env": null,
               "description": "Where the anonymous id and consent live; talaria_flutter passes SharedPreferences storage."
+            },
+            {
+              "name": "scrubFields",
+              "type": "List<String>",
+              "required": false,
+              "default": "[]",
+              "env": null,
+              "description": "Extra key names whose values become [Filtered] in tags, extra and breadcrumbs, on top of the built-in list. Case and separators are ignored; a key that ends with a name matches."
+            },
+            {
+              "name": "offlineBufferSize",
+              "type": "int?",
+              "required": false,
+              "default": "off (Flutter: 100)",
+              "env": null,
+              "description": "Events kept in storage while the device is offline and sent on the next successful flush (at most 24 hours old). talaria_flutter turns it on with SharedPreferences storage."
             }
           ]
         },

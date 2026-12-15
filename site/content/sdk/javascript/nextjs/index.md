@@ -88,6 +88,28 @@ Talaria.captureException(new Error('Talaria test error'));
 
 Run this once, then open **Issues** in the [dashboard](https://one.newtalaria.com). The test error shows as a new issue in the key's environment. Nothing there? See [troubleshooting](/sdk/javascript/troubleshooting/).
 
+## Edge runtime
+
+The edge SDK (`@newtalaria/nextjs/edge`) sends errors and messages, with release, user, tags, breadcrumbs and `serviceName`. It has no tracing, logs API, flags or analytics. Wrap middleware and edge route handlers so a thrown error is sent before the isolate ends:
+
+```ts
+// middleware.ts
+import { withMiddleware } from '@newtalaria/nextjs/edge';
+
+export default withMiddleware(async (request) => {
+  // your middleware
+});
+```
+
+```ts
+// app/api/hello/route.ts (export const runtime = 'edge')
+import { withRouteHandler } from '@newtalaria/nextjs/edge';
+
+export const GET = withRouteHandler('api/hello', async () => Response.json({ ok: true }));
+```
+
+For `onRequestError` on the edge runtime, export it from `@newtalaria/nextjs/edge` instead of `/server`.
+
 ## Releases and source maps
 
 `withTalariaConfig` does **not** upload source maps unless `TALARIA_RELEASE_KEY` is set (a secret key with `releases:write`, never a browser key). The release is `TALARIA_RELEASE`, or `<branch>@<sha7>` from well-known CI variables, inlined as `NEXT_PUBLIC_TALARIA_RELEASE` and `NEXT_PUBLIC_TALARIA_COMMIT_SHA`. Leave `release` out of `init`, or set it to the same value.

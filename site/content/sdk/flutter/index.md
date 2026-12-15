@@ -59,6 +59,8 @@ Errors are on from init. Tracing, analytics and sampling follow [project setting
 
 Navigation spans come from the navigator observer; app lifecycle and sessions are recorded automatically.
 
+Offline: events that cannot reach Talaria are kept on the device (the newest 100, up to 24 hours) and sent on the next successful send, including after a restart. Set `offlineBufferSize` to change the count, or `0` to turn it off.
+
 ## Keys
 
 Use a publishable `tal_pk_…` key: it is safe to ship in client code, and client SDKs refuse secret keys. Make one key per environment (for example `dev` and `prod`); the key decides the environment, so there is no `environment` option. On a local stack or a self-hosted cell, set `url` (or `TALARIA_URL`) to its ingest origin: the key alone points at Talaria Cloud. See [environments and API keys](/get-started/environments-and-api-keys/).
