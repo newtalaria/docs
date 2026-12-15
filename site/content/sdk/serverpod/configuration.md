@@ -14,7 +14,8 @@ order: 81
 | `url` | `String?` | `from the key` | TALARIA_URL (env or --dart-define) | Ingest origin. Set it for the local stack or a self-hosted cell. |
 | `release` | `String?` | `CI commit, then none` | TALARIA_RELEASE | Release name, &lt;service>@&lt;sha7> by default from CI variables. |
 | `commitSha` | `String?` | `from CI` | TALARIA_COMMIT_SHA | Commit for the release when release is not set. |
-| `serviceName` | `String?` | `dart or flutter` | TALARIA_SERVICE_NAME (then OTEL_SERVICE_NAME) | service.name on spans. |
+| `serviceName` | `String?` | `dart or flutter` | TALARIA_SERVICE_NAME (then OTEL_SERVICE_NAME) | service.name on events, analytics and spans. |
+| `serviceVersion` | `String?` | `the release` | TALARIA_SERVICE_VERSION | service.version on events, analytics and spans. |
 | `minLevel` | `SeverityLevel or String` | `debug` |  | Lowest severity the SDK sends. |
 | `loggers` | `Map&lt;String, LoggerPreset>` | `{}` |  | Named logger presets for Talaria.logger(name). |
 | `tags` | `Map&lt;String, String>` | `{}` |  | Tags on every event. |
@@ -30,7 +31,7 @@ order: 81
 | `scrubFields` | `List&lt;String>` | `[]` |  | Extra key names whose values become [Filtered] in tags, extra and breadcrumbs, on top of the built-in list. Case and separators are ignored; a key that ends with a name matches. |
 | `offlineBufferSize` | `int?` | `off (Flutter: 100)` |  | Events kept in storage while the device is offline and sent on the next successful flush (at most 24 hours old). talaria_flutter turns it on with SharedPreferences storage. |
 
-Generated from `sdk-options.json` in [dunatron/talaria-dart-sdk](https://github.com/dunatron/talaria-dart-sdk/blob/f96397f532fec88658ec886a90beb6be462d649a/sdk-options.json).
+Generated from `sdk-options.json` in [dunatron/talaria-dart-sdk](https://github.com/dunatron/talaria-dart-sdk/blob/0d505a167970759ea0c55c24fec6fae4ea784dd8/sdk-options.json).
 <!-- /generated:sdk-options -->
 
 `TalariaServerpod.init` takes the same `TalariaOptions` as [Dart](/sdk/dart/configuration/). `attach` registers a shutdown task that flushes spans when the server stops. If you shut down another way: `await Talaria.flush(); await Talaria.close();`.

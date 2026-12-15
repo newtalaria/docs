@@ -35,12 +35,13 @@ order: 21
 | `remoteConfig` | `boolean` | `true` |  | Fetch the project policy (sampling, tracing, analytics). `false` skips the fetch and the SDK sends errors only. Default `true`. |
 | `replaysErrorAfterMs` | `number` | `15000` |  | How long to keep uploading after an error-sample hit (ms). - Default `15000` (~15s): cheap error clip, then finish and return to buffer mode. - `0`: Sentry-like — continue until the 5-minute max duration or page unload. |
 | `scrubFields` | `string[]` | `[]` |  | Extra key names whose values are replaced with `[Filtered]` in tags, extra and breadcrumb data, on top of the built-in list (password, token, secret, authorization, cookie, card fields…). Case and separators are ignored and a key that ends with a name matches. Default `[]`. |
-| `serviceName` | `string` | `browser` |  | `service.name` on events and spans (C09). Default `browser`. |
+| `serviceName` | `string` | `browser` |  | `service.name` on events, analytics and spans (C09). Default `browser`. |
+| `serviceVersion` | `string` | `the` |  | `service.version` on events, analytics and spans. Default: the release. |
 | `tags` | `Record&lt;string, string>` |  |  | Tags merged into every captured event (per-call tags win on key conflict). |
 | `url` | `string` |  | TALARIA_URL | Ingest origin override. When omitted, the SDK derives `https://ingest-&lt;cell>.newtalaria.com` from the `tal_pk_` key. |
 | `userId` | `string` |  |  | Optional app user id attached to events / replay start. |
 
-Generated from `sdk-options.json` in [newtalaria/talaria-js-sdk](https://github.com/newtalaria/talaria-js-sdk/blob/04d5f4aa8725b26d48fefcf0dfcda3645fb8a9ce/sdk-options.json).
+Generated from `sdk-options.json` in [newtalaria/talaria-js-sdk](https://github.com/newtalaria/talaria-js-sdk/blob/7999b0626a8ed6d9499241a64f2239d569a6eed2/sdk-options.json).
 <!-- /generated:sdk-options -->
 
 `Talaria.init` takes a publishable `apiKey`, optional `release`, and optional `minLevel`. Leave `url` unset on Talaria Cloud; the SDK sends to `https://ingest-<cell>.newtalaria.com` from the key. On a local stack or a self-hosted cell, set `url` (or `TALARIA_URL`) to its ingest origin: the key alone points at Talaria Cloud.

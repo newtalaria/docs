@@ -48,6 +48,8 @@ await Talaria.captureException(Exception('Talaria test error'), stackTrace: Stac
 
 Run this once, then open **Issues** in the [dashboard](https://one.newtalaria.com). The test error shows as a new issue in the key's environment. Nothing there? See [fail-safe](/get-started/fail-safe/).
 
+In a script, CLI or job that ends by itself, call `await Talaria.close();` before `main` returns. It flushes what is queued and stops the SDK's timers; without it the process keeps running.
+
 ## What you can turn on
 
 Errors are on from init. Tracing, analytics and sampling follow [project settings](/get-started/project-settings/), so you switch them on in the dashboard, not in code.
