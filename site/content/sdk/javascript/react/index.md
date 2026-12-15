@@ -1,6 +1,6 @@
 ---
 title: React
-description: Install @newtalaria/react 0.6.1, with an ErrorBoundary and React 19 error hooks.
+description: Install @newtalaria/react 0.7.0-dev.0, with an ErrorBoundary and React 19 error hooks.
 section: sdk
 order: 30
 ---

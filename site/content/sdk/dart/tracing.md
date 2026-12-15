@@ -1,6 +1,6 @@
 ---
 title: Dart tracing
-description: Manual spans and batched export on talaria 0.4.1.
+description: Manual spans and batched export on talaria 0.4.2.
 section: sdk
 order: 63
 ---

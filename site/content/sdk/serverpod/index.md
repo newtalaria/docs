@@ -1,11 +1,11 @@
 ---
 title: Serverpod
-description: Install talaria_serverpod 0.3.3 and wire the database interceptor.
+description: Install talaria_serverpod 0.3.4 and wire the database interceptor.
 section: sdk
 order: 80
 ---
 
-`talaria_serverpod` **0.3.3** is the Serverpod 4 adapter. It re-exports the core API. Add both `talaria` **^0.4.1** and `talaria_serverpod` **^0.3.3**. The package requires Serverpod **^4.1.0** (0.3.3 is compatible with 4.1.2).
+`talaria_serverpod` **0.3.4** is the Serverpod 4 adapter. It re-exports the core API. Add both `talaria` **^0.4.2** and `talaria_serverpod` **^0.3.4**. The package requires Serverpod **^4.1.0** (0.3.3 is compatible with 4.1.2).
 
 ## Prerequisites and versions
 
@@ -16,8 +16,8 @@ order: 80
 
 ```yaml
 dependencies:
-  talaria: ^0.4.1
-  talaria_serverpod: ^0.3.3
+  talaria: ^0.4.2
+  talaria_serverpod: ^0.3.4
   serverpod: ^4.1.0
 ```
 

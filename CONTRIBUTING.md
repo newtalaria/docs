@@ -35,6 +35,8 @@ Don't type facts that have a source:
 
 ## The validator
 
+`npm run lint:versions` fails on Talaria SDK versions that are not the current published dev builds (the list is at the top of `site/scripts/check-sdk-versions.mjs`).
+
 `npm run lint:terms` fails on:
 
 - removed MCP tool names and v1 terms (`search_events`, `search_traces`, `search_logs`, `search_metrics`, `get_project_stats`, `list_docs`) and the `mcp:write` scope;
