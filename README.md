@@ -14,6 +14,7 @@ npm run generate        # rebuild generated pages and option tables
 npm run lint:terms      # stale-term and setup-template validator
 npm run build           # generate, next build, Pagefind, .md twins, secret-lint
 npm run linkcheck
+npm run mcp:bundle      # manifest.yaml + Markdown pages for the MCP docs tools (TALARIA_DOCS_ROOT)
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the page template and the rules the validator enforces. Nothing here deploys; publishing is an Infra step.
