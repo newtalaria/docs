@@ -28,11 +28,7 @@ Organisation tokens (`tal_org_<cell>_…`) are minted under **Org settings → A
 
 ## Ingest host
 
-On Talaria Cloud, leave `url` and `TALARIA_URL` unset. Official SDKs send to `https://ingest-<cell>.newtalaria.com` from the key. Collectors and OpenTelemetry exporters use that host plus `/otlp`, for example: On a local stack or a self-hosted cell, set `url` (or `TALARIA_URL`) to its ingest origin: the key alone points at Talaria Cloud.
-
-```
-https://ingest-nz1.newtalaria.com/otlp
-```
+On Talaria Cloud, leave `url` and `TALARIA_URL` unset. Official SDKs send to `https://ingest-<cell>.newtalaria.com` from the key. Collectors and OpenTelemetry exporters use that host plus `/otlp`, for example `https://ingest-nz1.newtalaria.com/otlp`. On a local stack or a self-hosted cell, set `url` (or `TALARIA_URL`) to its ingest origin: the key alone points at Talaria Cloud. For collectors and exporters on a local stack, the endpoint is the local ingest origin plus `/otlp`, for example `http://127.0.0.1:8082/otlp`.
 
 A `self` cell has no cloud host. Talaria stays disabled until you set `url` or `TALARIA_URL`. Self-host collector configs use `TALARIA_URL` and that value must end with `/otlp`.
 

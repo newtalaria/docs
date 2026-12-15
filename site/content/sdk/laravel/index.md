@@ -1,11 +1,11 @@
 ---
 title: Laravel
-description: "Install talaria/laravel 3.0.3. Do not call Talaria::init yourself."
+description: "Install talaria/laravel from dev-main. Do not call Talaria::init yourself."
 section: sdk
 order: 100
 ---
 
-`talaria/laravel` is the Laravel **10 / 11 / 12** adapter. PHP **8.1+**.
+`talaria/laravel` is the Laravel **10 / 11 / 12 / 13** adapter. PHP **8.1+**.
 
 ## Prerequisites and versions
 
@@ -30,9 +30,11 @@ TALARIA_RELEASE=1.4.2
 
 Do **not** call `Talaria::init()` yourself. The service provider initialises the client. A missing or malformed key never breaks the app: the client is disabled and one warning goes to the Laravel log.
 
+`composer require` runs `php artisan package:discover`, which boots the app. If you add the package before you put `TALARIA_API_KEY` in `.env`, that step logs `[Talaria] No API key is set (TALARIA_API_KEY). Talaria is disabled.` You can ignore it; once the key is in `.env`, later requests send normally.
+
 Leave `TALARIA_URL` empty on Talaria Cloud. `TALARIA_RELEASE` is optional; in GitHub Actions or GitLab the SDK sends `<ref>@<shortsha>` when it is unset. On a local stack or a self-hosted cell, set `url` (or `TALARIA_URL`) to its ingest origin: the key alone points at Talaria Cloud.
 
-HTML responses on the `web` middleware group load `@newtalaria/browser` from jsDelivr. The default script version is **0.6.0** (`TALARIA_BROWSER_SDK_VERSION`). The current published browser SDK is **0.6.1**; set the env var if you want that pin. Replay, heatmaps, and web vitals start only when the project allows them. Set `TALARIA_BROWSER=false` to skip the script. The injected key is `TALARIA_BROWSER_API_KEY` and must be a `tal_pk_` key. The server `tal_sk_` key is not injected.
+HTML responses on the `web` middleware group load `@newtalaria/browser` from jsDelivr. The default script version is **0.6.0** (`TALARIA_BROWSER_SDK_VERSION`). That default is the stable browser SDK line; npm `latest` is **0.6.1**. Until GA the browser SDK also ships on the `dev` channel (`@newtalaria/browser@dev`, `0.7.0-dev.N`); set `TALARIA_BROWSER_SDK_VERSION` to pin 0.6.1 or a dev build. Replay, heatmaps, and web vitals start only when the project allows them. Set `TALARIA_BROWSER=false` to skip the script. The injected key is `TALARIA_BROWSER_API_KEY` and must be a `tal_pk_` key. The server `tal_sk_` key is not injected.
 
 ## Check it worked
 

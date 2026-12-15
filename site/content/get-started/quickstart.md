@@ -11,9 +11,9 @@ Pick one path. Each ends with an event (or a log, or a span) in the [dashboard](
 
 Install the package for your stack from the [SDK hub](/sdk/), initialise with a project key, and trigger an error or a log.
 
-- Browser, React, Next.js, and Node.js use the `@newtalaria/*` packages (current release **0.6.1**).
-- Dart is `talaria` **0.4.1**. Flutter is `talaria_flutter` **0.3.1** (publishable key only). Serverpod is `talaria_serverpod` **0.3.3**.
-- PHP is `talaria/talaria` **3.0.3**. Laravel and Silverstripe are the `talaria/laravel` and `talaria/silverstripe` adapters at the same version.
+- Browser, React, Next.js, and Node.js use the `@newtalaria/*` packages from the `dev` channel until GA (`@dev`, currently **0.7.0-dev.0**). npm `latest` stays on **0.6.1**.
+- Dart is `talaria` **0.4.2**. Flutter is `talaria_flutter` **0.3.2** (publishable key only). Serverpod is `talaria_serverpod` **0.3.4**.
+- PHP is `talaria/talaria`, installed from `dev-main` until GA. Laravel and Silverstripe are the `talaria/laravel` and `talaria/silverstripe` adapters, also from `dev-main`. The latest stable tag is **3.1.1**.
 
 The API key decides the environment and, on Talaria Cloud, the ingest host. Leave `url` / `TALARIA_URL` unset unless you are self-hosting or the key's cell is `self`. On a local stack or a self-hosted cell, set `url` (or `TALARIA_URL`) to its ingest origin: the key alone points at Talaria Cloud.
 
