@@ -1,6 +1,6 @@
 ---
 title: PHP configuration
-description: Init options, flags, and CI release defaults for talaria/talaria 3.0.3.
+description: Init options, flags, and CI release defaults for talaria/talaria dev-main.
 section: sdk
 order: 91
 ---

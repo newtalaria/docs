@@ -1,11 +1,11 @@
 ---
 title: Dart
-description: Install talaria 0.4.1 and initialise with a server key.
+description: Install talaria 0.4.2 and initialise with a server key.
 section: sdk
 order: 60
 ---
 
-`talaria` **0.4.1** is the official Dart SDK. Flutter apps should use [`talaria_flutter`](/sdk/flutter/). Serverpod 4 servers should add [`talaria_serverpod`](/sdk/serverpod/).
+`talaria` **0.4.2** is the official Dart SDK. Flutter apps should use [`talaria_flutter`](/sdk/flutter/). Serverpod 4 servers should add [`talaria_serverpod`](/sdk/serverpod/).
 
 ## Prerequisites and versions
 
@@ -16,7 +16,7 @@ order: 60
 
 ```yaml
 dependencies:
-  talaria: ^0.4.1
+  talaria: ^0.4.2
 ```
 
 ## Initialise
