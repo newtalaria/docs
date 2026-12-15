@@ -42,6 +42,9 @@ Talaria.captureException(new Error('Talaria test error'));
 
 Run this once, then open **Issues** in the [dashboard](https://one.newtalaria.com). The test error shows as a new issue in the key's environment. Nothing there? See [troubleshooting](/sdk/javascript/troubleshooting/).
 
+> [!NOTE]
+> Testing with a headless browser (Puppeteer, Playwright, CI smoke tests)? Those browsers send a `HeadlessChrome` user agent, and the project's crawler-bot inbound filter drops their errors after ingest accepts them, so nothing appears in **Issues**. The setup status can still show `first_event` as done. Use a normal desktop user agent in the test, or check **Issues** from a normal browser. See [troubleshooting](/sdk/javascript/troubleshooting/).
+
 ## What you can turn on
 
 Errors are on from init. Tracing, analytics and sampling follow [project settings](/get-started/project-settings/), so you switch them on in the dashboard, not in code.

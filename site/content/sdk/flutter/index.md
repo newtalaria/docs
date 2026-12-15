@@ -1,11 +1,11 @@
 ---
 title: Flutter
-description: Install talaria_flutter 0.3.1 and bootstrap with a publishable key.
+description: Install talaria_flutter 0.3.2 and bootstrap with a publishable key.
 section: sdk
 order: 70
 ---
 
-`talaria_flutter` **0.3.1** re-exports [`talaria`](/sdk/dart/). Flutter init accepts only a publishable `tal_pk_…` key, from `--dart-define=TALARIA_BROWSER_API_KEY`. A `tal_sk_` or `tal_mon_` key disables Talaria with one warning. The app still runs, and no error hooks are installed.
+`talaria_flutter` **0.3.2** re-exports [`talaria`](/sdk/dart/). Flutter init accepts only a publishable `tal_pk_…` key, from `--dart-define=TALARIA_BROWSER_API_KEY`. A `tal_sk_` or `tal_mon_` key disables Talaria with one warning. The app still runs, and no error hooks are installed.
 
 ## Prerequisites and versions
 
@@ -16,7 +16,7 @@ order: 70
 
 ```yaml
 dependencies:
-  talaria_flutter: ^0.3.1
+  talaria_flutter: ^0.3.2
 ```
 
 ## Initialise
@@ -36,7 +36,7 @@ Future<void> main() async {
 }
 ```
 
-Pass `TalariaNavigatorObserver` on `MaterialApp`. Leave `url` unset to use `https://ingest-<cell>.newtalaria.com`. On a local stack or a self-hosted cell, set `url` (or `TALARIA_URL`) to its ingest origin: the key alone points at Talaria Cloud.
+Pass `TalariaNavigatorObserver` on `MaterialApp`. Leave `url` unset to use `https://ingest-<cell>.newtalaria.com`. On a local stack or a self-hosted cell, set `url` (or `TALARIA_URL`) to its ingest origin: the key alone points at Talaria Cloud. On Flutter web there is no process environment, so pass the URL the same way as the key: `url: const String.fromEnvironment('TALARIA_URL')` in `TalariaOptions`, with `--dart-define=TALARIA_URL=http://127.0.0.1:8082` on `flutter run` or `flutter build web`.
 
 ## Check it worked
 

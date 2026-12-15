@@ -22,6 +22,8 @@ export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Bearer ${TALARIA_API_KEY}"
 
 `TALARIA_API_KEY` must be a **secret** key (`tal_sk_<env>_<cell>_…`) when you send logs (`logs:write`). Leave the placeholder in the shell; do not commit a real key. This recipe uses OTLP/HTTP (`http/protobuf`). For OTLP/gRPC (traces, metrics, and logs), see [OTLP/gRPC](/guides/collectors/otlp-grpc/) and `talaria collector init --protocol grpc`. The endpoint is the OTLP **base** URL; the SDK or collector appends `/v1/traces`, `/v1/logs`, and `/v1/metrics`.
 
+A new key does not get `logs:write` by default: the default key is publishable, and a secret key created with the default scopes cannot send logs either. Without `logs:write`, traces still arrive but logs are dropped, and because errors from Python arrive as logs, no issue appears and the app prints no error. To add the scope, open the project's client keys in the dashboard and create a key: either choose the **OpenTelemetry Collector** type, which mints a secret key with `logs:write`, `metrics:write` and `spans:write`, or set **Type** to **Secret key** and tick **Allow OTLP logs (logs:write)**. Put that key in `TALARIA_API_KEY`. See [environments and API keys](/get-started/environments-and-api-keys/).
+
 ## Install and run
 
 Install the distro and exporter, then start the app under the instrumenter:

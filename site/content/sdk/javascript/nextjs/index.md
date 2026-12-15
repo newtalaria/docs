@@ -80,13 +80,26 @@ Leave `url` / `TALARIA_URL` unset on Talaria Cloud. The browser key must be `tal
 
 ## Check it worked
 
-```ts
+`@newtalaria/nextjs/client` runs in the browser, so call it from client code: a Client Component (`'use client'`), for example inside `useEffect`, or a browser click handler. It does not run in a Server Component, a Route Handler or a Server Action.
+
+```tsx
+// app/talaria-test.tsx
+'use client';
+import { useEffect } from 'react';
 import { Talaria } from '@newtalaria/nextjs/client';
 
-Talaria.captureException(new Error('Talaria test error'));
+export default function TalariaTest() {
+  useEffect(() => {
+    Talaria.captureException(new Error('Talaria test error'));
+  }, []);
+  return null;
+}
 ```
 
-Run this once, then open **Issues** in the [dashboard](https://one.newtalaria.com). The test error shows as a new issue in the key's environment. Nothing there? See [troubleshooting](/sdk/javascript/troubleshooting/).
+Render `<TalariaTest />` from a page, load that page once, then open **Issues** in the [dashboard](https://one.newtalaria.com). The test error shows as a new issue in the key's environment. Nothing there? See [troubleshooting](/sdk/javascript/troubleshooting/).
+
+> [!NOTE]
+> Testing with a headless browser (Puppeteer, Playwright, CI smoke tests)? Those browsers send a `HeadlessChrome` user agent, and the project's crawler-bot inbound filter drops their errors after ingest accepts them, so nothing appears in **Issues**. The setup status can still show `first_event` as done. Use a normal desktop user agent in the test, or check **Issues** from a normal browser. See [troubleshooting](/sdk/javascript/troubleshooting/).
 
 ## Edge runtime
 

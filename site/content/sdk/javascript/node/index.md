@@ -39,6 +39,35 @@ http.createServer((req, res) => {
 
 The API key decides the environment. Long-lived workers should call `Talaria.resetRequestState()` between jobs.
 
+### Express
+
+`@newtalaria/node` has no Express plugin. Call `Talaria.init` before you create the app, add `handleHttpRequest` as the first middleware for SERVER spans, and capture errors in an Express error handler, because Express catches route errors before they reach the process-level handlers:
+
+```ts
+import express from 'express';
+import { Talaria, handleHttpRequest } from '@newtalaria/node';
+
+Talaria.init({ apiKey: process.env.TALARIA_API_KEY! }); // tal_sk_…
+
+const app = express();
+app.use((req, res, next) => {
+  handleHttpRequest(req, res);
+  next();
+});
+
+app.get('/boom', () => {
+  throw new Error('boom');
+});
+
+// Error handler: register it after your routes.
+app.use((err: unknown, req: express.Request, res: express.Response, next: express.NextFunction) => {
+  void Talaria.captureException(err);
+  res.status(500).send('error');
+});
+
+app.listen(3000);
+```
+
 ## Check it worked
 
 ```ts
