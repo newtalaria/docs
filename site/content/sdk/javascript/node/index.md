@@ -1,13 +1,16 @@
 ---
 title: Node.js
-description: Install @newtalaria/node 0.6.1 for process errors and HTTP spans.
+description: Install @newtalaria/node for process errors and HTTP spans.
 section: sdk
 order: 50
 ---
 
-`@newtalaria/node` **0.6.1** captures process errors, incoming HTTP SERVER spans, outgoing `http`/`https` CLIENT spans with W3C `traceparent`, and optional `pg` / `mysql2` / `ioredis` / `@duckdb/node-api` wrappers. Prisma, Drizzle, and Kysely record SQL when you wrap the pool they use.
+`@newtalaria/node` captures process errors, incoming HTTP SERVER spans, outgoing `http`/`https` CLIENT spans with W3C `traceparent`, and optional `pg` / `mysql2` / `ioredis` wrappers. Prisma, Drizzle, and Kysely record SQL when you wrap the pool they use.
 
-Building Next.js? Install [`@newtalaria/nextjs`](/sdk/javascript/nextjs/) instead.
+## Prerequisites and versions
+
+- Node.js 18 or newer.
+- Package: `@newtalaria/node`, installed from the `dev` channel until GA. Building Next.js? Use [`@newtalaria/nextjs`](/sdk/javascript/nextjs/) instead.
 
 ## Install
 
@@ -36,7 +39,7 @@ http.createServer((req, res) => {
 
 The API key decides the environment. Long-lived workers should call `Talaria.resetRequestState()` between jobs.
 
-## Verify
+## Check it worked
 
 ```ts
 Talaria.captureException(new Error('Talaria test error'));
@@ -44,6 +47,29 @@ Talaria.captureException(new Error('Talaria test error'));
 
 Run this once, then open **Issues** in the [dashboard](https://one.newtalaria.com). The test error shows as a new issue in the key's environment. Nothing there? See [troubleshooting](/sdk/javascript/troubleshooting/).
 
-## Next
+## What you can turn on
+
+Errors are on from init. Tracing, analytics and sampling follow [project settings](/get-started/project-settings/), so you switch them on in the dashboard, not in code.
+
+- [Errors](/sdk/javascript/node/errors/)
+- [Logs](/sdk/javascript/node/logs/)
+- [Tracing](/sdk/javascript/node/tracing/)
+- [Metrics](/sdk/javascript/node/metrics/)
+- [Releases](/sdk/javascript/node/releases/)
+- [Configuration](/sdk/javascript/node/configuration/): every init option, generated from the SDK.
+
+`Talaria.logger()` sends severity-named logs; `Talaria.checkIn` and `Talaria.withMonitor` report cron and job check-ins.
+
+## Keys
+
+Use a secret `tal_sk_…` key from `TALARIA_API_KEY` and never ship it to a browser or app. Make one key per environment (for example `dev` and `prod`); the key decides the environment, so there is no `environment` option. On a local stack or a self-hosted cell, set `url` (or `TALARIA_URL`) to its ingest origin: the key alone points at Talaria Cloud. See [environments and API keys](/get-started/environments-and-api-keys/).
+
+## Troubleshooting
+
+- **Nothing in Issues:** check the key's environment matches the one you are viewing, and that the key is not revoked. Init never throws: a missing or invalid key disables the SDK and logs one warning.
+- **Local stack:** a key with no `url` sends to Talaria Cloud. Set `url` or `TALARIA_URL`.
+- More: [troubleshooting](/sdk/javascript/node/troubleshooting/) and [fail-safe](/get-started/fail-safe/).
+
+## Next steps
 
 See [configuration](/sdk/javascript/node/configuration/), [errors](/sdk/javascript/node/errors/), and [tracing](/sdk/javascript/node/tracing/).

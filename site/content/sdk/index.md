@@ -5,7 +5,7 @@ section: sdk
 order: 10
 ---
 
-Official SDKs send errors, traces, and related signals to `https://ingest-<cell>.newtalaria.com` (derived from the key). Leave `url` / `TALARIA_URL` unset on Talaria Cloud. The key decides the environment. A missing or invalid key disables Talaria; it does not take the app down. See [fail-safe](/get-started/fail-safe/).
+Official SDKs send errors, traces, and related signals to `https://ingest-<cell>.newtalaria.com` (derived from the key). Leave `url` / `TALARIA_URL` unset on Talaria Cloud. The key decides the environment. A missing or invalid key disables Talaria; it does not take the app down. See [fail-safe](/get-started/fail-safe/). On a local stack or a self-hosted cell, set `url` (or `TALARIA_URL`) to its ingest origin: the key alone points at Talaria Cloud.
 
 ## JavaScript
 

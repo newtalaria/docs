@@ -5,7 +5,12 @@ section: sdk
 order: 100
 ---
 
-`talaria/laravel` **3.0.3** is the Laravel **10 / 11 / 12** adapter. PHP **8.1+**.
+`talaria/laravel` is the Laravel **10 / 11 / 12** adapter. PHP **8.1+**.
+
+## Prerequisites and versions
+
+- Laravel 10, 11, 12 or 13 on PHP 8.1 or newer.
+- Package: `talaria/laravel` from `dev-main` until GA. It requires `talaria/talaria`.
 
 ## Install
 
@@ -25,11 +30,11 @@ TALARIA_RELEASE=1.4.2
 
 Do **not** call `Talaria::init()` yourself. The service provider initialises the client. A missing or malformed key never breaks the app: the client is disabled and one warning goes to the Laravel log.
 
-Leave `TALARIA_URL` empty on Talaria Cloud. `TALARIA_RELEASE` is optional; in GitHub Actions or GitLab the SDK sends `<ref>@<shortsha>` when it is unset.
+Leave `TALARIA_URL` empty on Talaria Cloud. `TALARIA_RELEASE` is optional; in GitHub Actions or GitLab the SDK sends `<ref>@<shortsha>` when it is unset. On a local stack or a self-hosted cell, set `url` (or `TALARIA_URL`) to its ingest origin: the key alone points at Talaria Cloud.
 
 HTML responses on the `web` middleware group load `@newtalaria/browser` from jsDelivr. The default script version is **0.6.0** (`TALARIA_BROWSER_SDK_VERSION`). The current published browser SDK is **0.6.1**; set the env var if you want that pin. Replay, heatmaps, and web vitals start only when the project allows them. Set `TALARIA_BROWSER=false` to skip the script. The injected key is `TALARIA_BROWSER_API_KEY` and must be a `tal_pk_` key. The server `tal_sk_` key is not injected.
 
-## Verify
+## Check it worked
 
 ```php
 \Talaria\Talaria::captureException(new \RuntimeException('Talaria test error'));
@@ -37,6 +42,29 @@ HTML responses on the `web` middleware group load `@newtalaria/browser` from jsD
 
 Run this once, then open **Issues** in the [dashboard](https://one.newtalaria.com). The test error shows as a new issue in the key's environment. Nothing there? See [fail-safe](/get-started/fail-safe/).
 
-## Next
+## What you can turn on
+
+Errors are on from init. Tracing, analytics and sampling follow [project settings](/get-started/project-settings/), so you switch them on in the dashboard, not in code.
+
+- [Errors](/sdk/laravel/errors/)
+- [Logs](/sdk/laravel/logs/)
+- [Tracing](/sdk/laravel/tracing/)
+- [Metrics](/sdk/laravel/metrics/)
+- [Releases](/sdk/laravel/releases/)
+- [Configuration](/sdk/laravel/configuration/): every init option, generated from the SDK.
+
+Queue, HTTP client, database and Octane integrations are on by default.
+
+## Keys
+
+Use a secret `tal_sk_…` key from `TALARIA_API_KEY` and never ship it to a browser or app. Make one key per environment (for example `dev` and `prod`); the key decides the environment, so there is no `environment` option. On a local stack or a self-hosted cell, set `url` (or `TALARIA_URL`) to its ingest origin: the key alone points at Talaria Cloud. See [environments and API keys](/get-started/environments-and-api-keys/).
+
+## Troubleshooting
+
+- **Nothing in Issues:** check the key's environment matches the one you are viewing, and that the key is not revoked. Init never throws: a missing or invalid key disables the SDK and logs one warning.
+- **Local stack:** a key with no `url` sends to Talaria Cloud. Set `url` or `TALARIA_URL`.
+- More: [troubleshooting](/sdk/laravel/troubleshooting/) and [fail-safe](/get-started/fail-safe/).
+
+## Next steps
 
 See [configuration](/sdk/laravel/configuration/), [errors](/sdk/laravel/errors/), and [tracing](/sdk/laravel/tracing/). For SiteHost logs, see the [SiteHost guide](/guides/collectors/sitehost/).

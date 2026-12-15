@@ -2,7 +2,7 @@
 
 The greenfield static site for `https://docs.newtalaria.com`. Plan: `talaria-workspace` `docs/architecture/docs-site/PLAN.md`.
 
-This directory is the Next.js App Router app (`output: "export"`). Author new-IA pages in `content/`. Existing Markdown at the repo root is raw material and is not served by this shell.
+This directory is the Next.js App Router app (`output: "export"`). Author new-IA pages in `content/`. This is the only page tree: the old root Markdown tree was removed in v2.
 
 ```bash
 cd site
@@ -20,7 +20,7 @@ Do not deploy, change DNS, or edit nginx from this repo. Phase 2 is Infra: publi
 
 ## Generated reference
 
-`npm run build` runs `scripts/generate-reference.mjs` first. Snapshots live in `_data/reference/` and are pinned by `docs.lock.yaml` at the repo root.
+`npm run build` runs `scripts/generate-reference.mjs` first. Snapshots live in `_data/reference/` and are pinned by `docs.lock.yaml` at the repo root. SDK option tables come from each SDK repo's `sdk-options.json` (`npm run sync:sdk`); `npm run lint:terms` checks stale terms and the quickstart template.
 
 - MCP tools from the server export (`docs/mcp-tools.json`)
 - Organisation OpenAPI from `https://api.newtalaria.com/api/v1/openapi.json`

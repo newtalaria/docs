@@ -1,296 +1,780 @@
 {
-  "javascript": {
-    "package": "@newtalaria/browser",
-    "options": [
-      {
-        "name": "apiKey",
-        "required": true,
-        "detail": "Publishable tal_pk_ key for browser and React; secret tal_sk_ key for Node."
+  "schemaVersion": 1,
+  "generatedBy": "site/scripts/sync-sdk-facts.mjs",
+  "sources": {
+    "sdk_js": {
+      "repo": "newtalaria/talaria-js-sdk",
+      "sha": "96c68dbc0bf71e56c13034711da31d1dbfdedc9c",
+      "schemaVersion": 1,
+      "generatedBy": "scripts/sdk-options.mjs",
+      "packages": {
+        "@newtalaria/browser": {
+          "version": "0.6.1",
+          "role": "client",
+          "options": [
+            {
+              "name": "apiKey",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "env": "NEXT_PUBLIC_TALARIA_BROWSER_API_KEY or VITE_TALARIA_BROWSER_API_KEY (bundler-exposed)",
+              "description": "Publishable key (`tal_pk_…`). Browser builds refuse `tal_sk_` and `tal_mon_`."
+            },
+            {
+              "name": "beforeSend",
+              "type": "((event: BeforeSendEvent, hint: BeforeSendHint) => BeforeSendEvent | null)",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "Return `null` to drop; otherwise return the (possibly mutated) event. Runs after `minLevel`. Event sampling follows the project policy document."
+            },
+            {
+              "name": "blockSelector",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "CSS selectors blocked from the DOM snapshot (plus `[data-talaria-mask]`)."
+            },
+            {
+              "name": "captureFailedRequests",
+              "type": "boolean",
+              "required": false,
+              "default": "true",
+              "env": null,
+              "description": "Promote matching HTTP fetch/XHR failures to Talaria events for first-party / allowlisted origins (not just replay breadcrumbs). Default `true`."
+            },
+            {
+              "name": "captureNetworkErrors",
+              "type": "boolean",
+              "required": false,
+              "default": "true",
+              "env": null,
+              "description": "Promote fetch/XHR transport failures (no HTTP status) as events for first-party / allowlisted origins. Default `true`. AbortError is never promoted. Third-party failures stay as replay breadcrumbs unless their origin is allowlisted."
+            },
+            {
+              "name": "captureRequestQueryParameters",
+              "type": "boolean",
+              "required": false,
+              "default": "false",
+              "env": null,
+              "description": "Keep query strings on network telemetry URLs (after sensitive-key redaction). Default `false`."
+            },
+            {
+              "name": "commitSha",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "env": "TALARIA_COMMIT_SHA",
+              "description": "Git commit SHA for the deployed build (full or abbreviated). Prefer pairing with `release` and a Talaria `createRelease` call in CI."
+            },
+            {
+              "name": "disableDefaultIntegrations",
+              "type": "boolean",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "Disable automatic `window` / `unhandledrejection` handlers."
+            },
+            {
+              "name": "failedRequestIgnoreUrls",
+              "type": "string[]",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "Extra URL substrings that must never be promoted (Talaria ingest URLs are always ignored)."
+            },
+            {
+              "name": "failedRequestStatusCodes",
+              "type": "FailedRequestStatusCode[]",
+              "required": false,
+              "default": "[[500, 599]]",
+              "env": null,
+              "description": "Status codes / ranges to promote. Default `[[500, 599]]`. Use `[[400, 599]]` for CMS admin (GridField/PJAX 404s). Only applies to first-party / allowlisted origins."
+            },
+            {
+              "name": "ignoreErrors",
+              "type": "(string | RegExp)[]",
+              "required": false,
+              "default": "known-noise",
+              "env": null,
+              "description": "Drop events whose message matches a string (substring) or RegExp. Merged with Talaria's default known-noise list."
+            },
+            {
+              "name": "ignoreUrls",
+              "type": "(string | RegExp)[]",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "Drop events when a stack frame URL matches. Secondary to `ignoreErrors`."
+            },
+            {
+              "name": "inAppAllowUrls",
+              "type": "(string | RegExp)[]",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "Path substrings or RegExps that force stack frames `inApp: true` (checked after built-in denies / denyUrls)."
+            },
+            {
+              "name": "inAppDenyUrls",
+              "type": "(string | RegExp)[]",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "Path substrings or RegExps that force stack frames `inApp: false`."
+            },
+            {
+              "name": "inAppOrigins",
+              "type": "string[]",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "Extra origins treated as app code for `inApp` (exact origin strings). Same-origin (`window.location.origin`) is always included. Example: `['https://cdn.example.com']` for CDN-hosted app bundles."
+            },
+            {
+              "name": "inlineStylesheet",
+              "type": "boolean",
+              "required": false,
+              "default": "false",
+              "env": null,
+              "description": "Embed accessible stylesheet rules into the snapshot (rrweb `inlineStylesheet`). Default `false` (smaller payloads; player re-fetches public CSS hrefs). Enable for auth-gated UIs (e.g. CMS admin) so same-origin CSS is captured while logged in. Cross-origin sheets without CORS still cannot be inlined."
+            },
+            {
+              "name": "loggers",
+              "type": "Record<string, LoggerPreset>",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "Named logger presets for `Talaria.logger('name')` / `Talaria.logger({ name, ... })`."
+            },
+            {
+              "name": "maskAllInputs",
+              "type": "boolean",
+              "required": false,
+              "default": "true",
+              "env": null,
+              "description": "Passed to rrweb until a policy document replaces it. Default `true`."
+            },
+            {
+              "name": "minLevel",
+              "type": "SeverityLevel",
+              "required": false,
+              "default": "'debug'",
+              "env": null,
+              "description": "Default / root minimum severity for unset scopes and direct client captures. Default `'debug'` (nothing filtered). Production recommendation: `'warning'`."
+            },
+            {
+              "name": "networkErrorOrigins",
+              "type": "string[]",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "Extra origins whose failed requests may be promoted (exact origin strings). Same-origin is always eligible. Use `['*']` to promote all origins (not recommended). Example: `['https://api.stripe.com']`. Also controls which outbound fetches receive W3C `traceparent` when tracing is on."
+            },
+            {
+              "name": "publicAnalytics",
+              "type": "boolean",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "Public pages opt into analytics when the project policy allows it. CMS and other private surfaces leave this unset."
+            },
+            {
+              "name": "release",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "env": "TALARIA_RELEASE",
+              "description": ""
+            },
+            {
+              "name": "remoteConfig",
+              "type": "boolean",
+              "required": false,
+              "default": "true",
+              "env": null,
+              "description": "Fetch the project policy (sampling, tracing, analytics). `false` skips the fetch and the SDK sends errors only. Default `true`."
+            },
+            {
+              "name": "replaysErrorAfterMs",
+              "type": "number",
+              "required": false,
+              "default": "15000",
+              "env": null,
+              "description": "How long to keep uploading after an error-sample hit (ms). - Default `15000` (~15s): cheap error clip, then finish and return to buffer mode. - `0`: Sentry-like — continue until the 5-minute max duration or page unload."
+            },
+            {
+              "name": "serviceName",
+              "type": "string",
+              "required": false,
+              "default": "browser",
+              "env": null,
+              "description": "`service.name` on events and spans (C09). Default `browser`."
+            },
+            {
+              "name": "tags",
+              "type": "Record<string, string>",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "Tags merged into every captured event (per-call tags win on key conflict)."
+            },
+            {
+              "name": "url",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "env": "TALARIA_URL",
+              "description": "Ingest origin override. When omitted, the SDK derives `https://ingest-<cell>.newtalaria.com` from the `tal_pk_` key."
+            },
+            {
+              "name": "userId",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "Optional app user id attached to events / replay start."
+            }
+          ]
+        },
+        "@newtalaria/node": {
+          "version": "0.6.1",
+          "role": "server",
+          "options": [
+            {
+              "name": "anonymousId",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "Durable visitor id. Browser persists this in `localStorage`; Node generates per-process unless this is set."
+            },
+            {
+              "name": "apiKey",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "env": "TALARIA_API_KEY",
+              "description": "`tal_pk_…` in the browser, `tal_sk_…` on the server. Node also reads `TALARIA_API_KEY` when this is omitted."
+            },
+            {
+              "name": "beforeSend",
+              "type": "((event: BeforeSendEvent, hint: BeforeSendHint) => BeforeSendEvent | null)",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": ""
+            },
+            {
+              "name": "commitSha",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "env": "TALARIA_COMMIT_SHA",
+              "description": ""
+            },
+            {
+              "name": "disableDefaultIntegrations",
+              "type": "boolean",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "Disable process `uncaughtException` / `unhandledRejection` handlers."
+            },
+            {
+              "name": "failedRequestIgnoreUrls",
+              "type": "string[]",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "Extra URL substrings that must never be traced (Talaria ingest URLs are always skipped)."
+            },
+            {
+              "name": "flushTimeoutMs",
+              "type": "number",
+              "required": false,
+              "default": "2000",
+              "env": null,
+              "description": "Longest `flush()` / `close()` waits for sends, in ms. Default 2000."
+            },
+            {
+              "name": "ignoreErrors",
+              "type": "(string | RegExp)[]",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": ""
+            },
+            {
+              "name": "loggers",
+              "type": "Record<string, LoggerPreset>",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": ""
+            },
+            {
+              "name": "minLevel",
+              "type": "SeverityLevel",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": ""
+            },
+            {
+              "name": "release",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "env": "TALARIA_RELEASE",
+              "description": ""
+            },
+            {
+              "name": "remoteConfig",
+              "type": "boolean",
+              "required": false,
+              "default": "true",
+              "env": null,
+              "description": "Fetch the project policy (sampling, tracing, analytics). `false` skips the fetch and the SDK sends errors only. Default `true`."
+            },
+            {
+              "name": "requestTimeoutMs",
+              "type": "number",
+              "required": false,
+              "default": "10000",
+              "env": null,
+              "description": "Abort a single ingest request after this many ms. Default 10000."
+            },
+            {
+              "name": "serviceName",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "env": "TALARIA_SERVICE_NAME",
+              "description": "`service.name` on spans. Falls back to `TALARIA_SERVICE_NAME`, `OTEL_SERVICE_NAME`, then `node`."
+            },
+            {
+              "name": "tags",
+              "type": "Record<string, string>",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": ""
+            },
+            {
+              "name": "url",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "env": "TALARIA_URL",
+              "description": "Ingest origin. When omitted, the SDK derives `https://ingest-<cell>.newtalaria.com` from the API key. A `self` cell requires this or `TALARIA_URL`."
+            },
+            {
+              "name": "userId",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": ""
+            }
+          ]
+        }
       },
-      {
-        "name": "url",
-        "required": false,
-        "detail": "Ingest origin. Leave unset on Talaria Cloud; derived from the key as https://ingest-<cell>.newtalaria.com."
-      },
-      {
-        "name": "release",
-        "required": false,
-        "detail": "Release name."
-      },
-      {
-        "name": "minLevel",
-        "required": false,
-        "detail": "Minimum severity for captured messages."
+      "derived": {
+        "@newtalaria/react": {
+          "optionsFrom": "@newtalaria/browser"
+        },
+        "@newtalaria/nextjs": {
+          "client": "@newtalaria/browser",
+          "server": "@newtalaria/node"
+        }
       }
-    ],
-    "source": "site/content/sdk/javascript/configuration.md (SDK checkout was empty in this workspace; options taken from the shipped configuration page and matching official init)."
-  },
-  "php": {
-    "package": "talaria/talaria",
-    "options": [
-      {
-        "name": "apiKey",
-        "required": true,
-        "detail": "Secret tal_sk_ key (or publishable tal_pk_ where the page says so)."
-      },
-      {
-        "name": "url",
-        "required": false,
-        "detail": "Ingest origin, or TALARIA_URL. Leave unset on Talaria Cloud."
-      },
-      {
-        "name": "release",
-        "required": false,
-        "detail": "Release name. Omit in GitHub Actions or GitLab and the SDK sends <ref>@<shortsha>."
-      },
-      {
-        "name": "minLevel",
-        "required": false,
-        "detail": "Minimum severity for captured messages."
+    },
+    "sdk_php": {
+      "repo": "newtalaria/talaria-php-sdk",
+      "sha": "4021c9751e3654a46a2aa181c4c51e3620bd6d10",
+      "schemaVersion": 1,
+      "generatedBy": "scripts/sdk-options.php",
+      "packages": {
+        "talaria/talaria": {
+          "version": "dev-main",
+          "role": "server",
+          "options": [
+            {
+              "name": "apiKey",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "env": "TALARIA_API_KEY",
+              "description": "Secret key (tal_sk_). The key decides the environment and the ingest host. Missing or invalid: Talaria is disabled with one warning."
+            },
+            {
+              "name": "url",
+              "type": "string",
+              "required": false,
+              "default": "from the key",
+              "env": "TALARIA_URL",
+              "description": "Ingest origin. Set it for the local stack or a self-hosted cell."
+            },
+            {
+              "name": "release",
+              "type": "string",
+              "required": false,
+              "default": "CI commit, then none",
+              "env": "TALARIA_RELEASE",
+              "description": "Release name, <service>@<sha7> by default from CI variables."
+            },
+            {
+              "name": "commitSha",
+              "type": "string",
+              "required": false,
+              "default": "from CI",
+              "env": "TALARIA_COMMIT_SHA",
+              "description": "Commit for the release when release is not set."
+            },
+            {
+              "name": "serviceName",
+              "type": "string",
+              "required": false,
+              "default": "php",
+              "env": "TALARIA_SERVICE_NAME (then OTEL_SERVICE_NAME)",
+              "description": "service.name on spans."
+            },
+            {
+              "name": "minLevel",
+              "type": "string|SeverityLevel",
+              "required": false,
+              "default": "debug",
+              "env": null,
+              "description": "Lowest severity the SDK sends."
+            },
+            {
+              "name": "loggers",
+              "type": "array<string, array{minLevel?, tags?}>",
+              "required": false,
+              "default": "[]",
+              "env": null,
+              "description": "Named logger presets for Talaria::logger(name)."
+            },
+            {
+              "name": "tags",
+              "type": "array<string, string>",
+              "required": false,
+              "default": "[]",
+              "env": null,
+              "description": "Tags on every event."
+            },
+            {
+              "name": "beforeSend",
+              "type": "callable|null",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "Change or drop (return null) an event before it is sent. Runs after the default scrubber."
+            },
+            {
+              "name": "ignoreErrors",
+              "type": "list<string>",
+              "required": false,
+              "default": "[]",
+              "env": null,
+              "description": "Drop events whose message matches."
+            },
+            {
+              "name": "ignoreUrls",
+              "type": "list<string>",
+              "required": false,
+              "default": "[]",
+              "env": null,
+              "description": "Drop events from matching request URLs."
+            },
+            {
+              "name": "maxBatchSize",
+              "type": "int",
+              "required": false,
+              "default": "50",
+              "env": null,
+              "description": "Events per /v1/events request."
+            },
+            {
+              "name": "flushIntervalMs",
+              "type": "int",
+              "required": false,
+              "default": "2000",
+              "env": null,
+              "description": "Longest an event waits before a partial batch is sent; 0 sends at shutdown or flush()."
+            },
+            {
+              "name": "httpTimeoutSeconds",
+              "type": "float",
+              "required": false,
+              "default": "3.0",
+              "env": null,
+              "description": "Timeout for one ingest request (at least 0.5)."
+            },
+            {
+              "name": "defaultIntegrations",
+              "type": "bool",
+              "required": false,
+              "default": "true",
+              "env": null,
+              "description": "Install the error and shutdown handlers."
+            },
+            {
+              "name": "userId",
+              "type": "string|null",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "User id on every event."
+            },
+            {
+              "name": "anonymousId",
+              "type": "string|null",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "Visitor id for analytics."
+            },
+            {
+              "name": "sessionId",
+              "type": "string|null",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "Session id on every event."
+            }
+          ],
+          "policyControlled": [
+            "sampleRate",
+            "enableTracing",
+            "tracesSampleRate",
+            "enableAnalytics"
+          ]
+        },
+        "talaria/laravel": {
+          "version": "dev-main",
+          "role": "server",
+          "optionsFrom": "talaria/talaria",
+          "config": [
+            {
+              "key": "url",
+              "env": "TALARIA_URL",
+              "expression": "env('TALARIA_URL')"
+            },
+            {
+              "key": "api_key",
+              "env": "TALARIA_API_KEY",
+              "expression": "env('TALARIA_API_KEY')"
+            },
+            {
+              "key": "release",
+              "env": "TALARIA_RELEASE",
+              "expression": "env('TALARIA_RELEASE')"
+            },
+            {
+              "key": "commit_sha",
+              "env": "TALARIA_COMMIT_SHA",
+              "expression": "env('TALARIA_COMMIT_SHA')"
+            },
+            {
+              "key": "service",
+              "env": "TALARIA_SERVICE_NAME",
+              "expression": "env('TALARIA_SERVICE_NAME', env('APP_NAME', 'laravel'))"
+            },
+            {
+              "key": "min_level",
+              "env": "TALARIA_MIN_LEVEL",
+              "expression": "env('TALARIA_MIN_LEVEL', 'warning')"
+            },
+            {
+              "key": "identify_users",
+              "env": "TALARIA_IDENTIFY_USERS",
+              "expression": "filter_var(env('TALARIA_IDENTIFY_USERS', true), FILTER_VALIDATE_BOOLEAN)"
+            },
+            {
+              "key": "browser",
+              "env": "TALARIA_BROWSER",
+              "expression": "filter_var(env('TALARIA_BROWSER', true), FILTER_VALIDATE_BOOLEAN)"
+            },
+            {
+              "key": "browser_sdk_version",
+              "env": "TALARIA_BROWSER_SDK_VERSION",
+              "expression": "env('TALARIA_BROWSER_SDK_VERSION', '0.6.0')"
+            },
+            {
+              "key": "browser_api_key",
+              "env": "TALARIA_BROWSER_API_KEY",
+              "expression": "env('TALARIA_BROWSER_API_KEY')"
+            }
+          ]
+        },
+        "talaria/silverstripe": {
+          "version": "dev-main",
+          "role": "server",
+          "optionsFrom": "talaria/talaria"
+        }
       }
-    ],
-    "source": "site/content/sdk/php/configuration.md (SDK checkout was empty in this workspace)."
-  },
-  "dart": {
-    "package": "talaria",
-    "options": [
-      {
-        "name": "apiKey",
-        "required": true,
-        "detail": "Project API key. Must be present. Official SDKs accept tal_pk_ or tal_sk_ depending on the surface."
-      },
-      {
-        "name": "url",
-        "aliases": [
-          "baseUrl",
-          "dsn"
-        ],
-        "required": false,
-        "detail": "Ingest origin. Leave unset on Talaria Cloud; the SDK derives https://ingest-<cell>.newtalaria.com from the key."
-      },
-      {
-        "name": "release",
-        "required": false,
-        "detail": "Release name. Omit in CI and the SDK may send <ref>@<shortsha>."
-      },
-      {
-        "name": "commitSha",
-        "required": false,
-        "detail": "Optional commit SHA used when resolving the release identity."
-      },
-      {
-        "name": "environment",
-        "required": false,
-        "detail": "Accepted for compatibility; the API key decides the environment. Not stored or sent."
-      },
-      {
-        "name": "sampleRate",
-        "required": false,
-        "default": "1.0",
-        "detail": "Error sample rate, clamped to 0\u20131."
-      },
-      {
-        "name": "maxBatchSize",
-        "required": false,
-        "default": "50",
-        "detail": "Maximum events per flush."
-      },
-      {
-        "name": "flushIntervalMs",
-        "required": false,
-        "default": "2000",
-        "detail": "Flush interval in milliseconds."
-      },
-      {
-        "name": "defaultIntegrations",
-        "required": false,
-        "default": "true",
-        "detail": "Install the default integrations."
-      },
-      {
-        "name": "userId",
-        "required": false,
-        "detail": "Default user id attached to events."
-      },
-      {
-        "name": "tags",
-        "required": false,
-        "detail": "Default tags (string map)."
-      },
-      {
-        "name": "httpTimeoutSeconds",
-        "required": false,
-        "default": "3.0",
-        "detail": "HTTP timeout for ingest requests."
-      },
-      {
-        "name": "minLevel",
-        "required": false,
-        "default": "debug",
-        "detail": "Minimum log severity the SDK keeps."
-      },
-      {
-        "name": "enforceDefaultLevel",
-        "required": false,
-        "default": "false",
-        "detail": "When true, the default minLevel cannot be lowered by a logger preset."
-      },
-      {
-        "name": "loggers",
-        "required": false,
-        "detail": "Per-logger presets."
-      },
-      {
-        "name": "beforeSend",
-        "required": false,
-        "detail": "Callback that may drop or edit an event before send."
-      },
-      {
-        "name": "ignoreErrors",
-        "required": false,
-        "detail": "Error patterns the SDK drops."
-      },
-      {
-        "name": "ignoreUrls",
-        "required": false,
-        "detail": "URL patterns the SDK ignores."
-      },
-      {
-        "name": "platform",
-        "required": false,
-        "default": "dart",
-        "detail": "Wire platform field: dart or flutter."
-      },
-      {
-        "name": "storage",
-        "required": false,
-        "detail": "Optional identity storage override."
+    },
+    "sdk_dart": {
+      "repo": "dunatron/talaria-dart-sdk",
+      "sha": "99be53bcb180e4825ea2cdb86a7b741c97b9a677",
+      "schemaVersion": 1,
+      "generatedBy": "tool/sdk_options.dart",
+      "packages": {
+        "talaria": {
+          "version": "0.4.1",
+          "role": "server/core",
+          "options": [
+            {
+              "name": "apiKey",
+              "type": "String",
+              "required": true,
+              "default": null,
+              "env": "TALARIA_API_KEY (server); --dart-define=TALARIA_BROWSER_API_KEY (Flutter)",
+              "description": "tal_sk_ on servers, tal_pk_ in Flutter apps. The key decides the environment and the ingest host. Missing or invalid: Talaria is disabled with one warning."
+            },
+            {
+              "name": "url",
+              "type": "String?",
+              "required": false,
+              "default": "from the key",
+              "env": "TALARIA_URL (env or --dart-define)",
+              "description": "Ingest origin. Set it for the local stack or a self-hosted cell."
+            },
+            {
+              "name": "release",
+              "type": "String?",
+              "required": false,
+              "default": "CI commit, then none",
+              "env": "TALARIA_RELEASE",
+              "description": "Release name, <service>@<sha7> by default from CI variables."
+            },
+            {
+              "name": "commitSha",
+              "type": "String?",
+              "required": false,
+              "default": "from CI",
+              "env": "TALARIA_COMMIT_SHA",
+              "description": "Commit for the release when release is not set."
+            },
+            {
+              "name": "serviceName",
+              "type": "String?",
+              "required": false,
+              "default": "dart or flutter",
+              "env": "TALARIA_SERVICE_NAME (then OTEL_SERVICE_NAME)",
+              "description": "service.name on spans."
+            },
+            {
+              "name": "minLevel",
+              "type": "SeverityLevel or String",
+              "required": false,
+              "default": "debug",
+              "env": null,
+              "description": "Lowest severity the SDK sends."
+            },
+            {
+              "name": "loggers",
+              "type": "Map<String, LoggerPreset>",
+              "required": false,
+              "default": "{}",
+              "env": null,
+              "description": "Named logger presets for Talaria.logger(name)."
+            },
+            {
+              "name": "tags",
+              "type": "Map<String, String>",
+              "required": false,
+              "default": "{}",
+              "env": null,
+              "description": "Tags on every event."
+            },
+            {
+              "name": "beforeSend",
+              "type": "BeforeSendCallback?",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "Change or drop (return null) an event before it is sent. Runs after the default scrubber."
+            },
+            {
+              "name": "ignoreErrors",
+              "type": "List<Pattern>",
+              "required": false,
+              "default": "[]",
+              "env": null,
+              "description": "Drop events whose message matches."
+            },
+            {
+              "name": "ignoreUrls",
+              "type": "List<Pattern>",
+              "required": false,
+              "default": "[]",
+              "env": null,
+              "description": "Drop events from matching URLs."
+            },
+            {
+              "name": "maxBatchSize",
+              "type": "int",
+              "required": false,
+              "default": "50",
+              "env": null,
+              "description": "Events per /v1/events request."
+            },
+            {
+              "name": "flushIntervalMs",
+              "type": "int",
+              "required": false,
+              "default": "2000",
+              "env": null,
+              "description": "Longest an event waits before a partial batch is sent; 0 starts no timers (flush() sends)."
+            },
+            {
+              "name": "httpTimeoutSeconds",
+              "type": "double",
+              "required": false,
+              "default": "3.0",
+              "env": null,
+              "description": "Timeout for one ingest request (at least 0.5)."
+            },
+            {
+              "name": "defaultIntegrations",
+              "type": "bool",
+              "required": false,
+              "default": "true",
+              "env": null,
+              "description": "Install the zone and isolate error hooks."
+            },
+            {
+              "name": "userId",
+              "type": "String?",
+              "required": false,
+              "default": null,
+              "env": null,
+              "description": "User id on every event."
+            },
+            {
+              "name": "storage",
+              "type": "TalariaStorage?",
+              "required": false,
+              "default": "memory",
+              "env": null,
+              "description": "Where the anonymous id and consent live; talaria_flutter passes SharedPreferences storage."
+            }
+          ]
+        },
+        "talaria_flutter": {
+          "role": "client",
+          "optionsFrom": "talaria",
+          "init": "TalariaFlutter.init(TalariaOptions(...))"
+        },
+        "talaria_serverpod": {
+          "role": "server",
+          "optionsFrom": "talaria"
+        }
       }
-    ],
-    "source": "sdks/dart packages/talaria/lib/src/config.dart TalariaOptions"
-  },
-  "flutter": {
-    "package": "talaria_flutter",
-    "options": [
-      {
-        "name": "apiKey",
-        "required": true,
-        "detail": "Project API key. Must be present. Official SDKs accept tal_pk_ or tal_sk_ depending on the surface."
-      },
-      {
-        "name": "url",
-        "aliases": [
-          "baseUrl",
-          "dsn"
-        ],
-        "required": false,
-        "detail": "Ingest origin. Leave unset on Talaria Cloud; the SDK derives https://ingest-<cell>.newtalaria.com from the key."
-      },
-      {
-        "name": "release",
-        "required": false,
-        "detail": "Release name. Omit in CI and the SDK may send <ref>@<shortsha>."
-      },
-      {
-        "name": "commitSha",
-        "required": false,
-        "detail": "Optional commit SHA used when resolving the release identity."
-      },
-      {
-        "name": "environment",
-        "required": false,
-        "detail": "Accepted for compatibility; the API key decides the environment. Not stored or sent."
-      },
-      {
-        "name": "sampleRate",
-        "required": false,
-        "default": "1.0",
-        "detail": "Error sample rate, clamped to 0\u20131."
-      },
-      {
-        "name": "maxBatchSize",
-        "required": false,
-        "default": "50",
-        "detail": "Maximum events per flush."
-      },
-      {
-        "name": "flushIntervalMs",
-        "required": false,
-        "default": "2000",
-        "detail": "Flush interval in milliseconds."
-      },
-      {
-        "name": "defaultIntegrations",
-        "required": false,
-        "default": "true",
-        "detail": "Install the default integrations."
-      },
-      {
-        "name": "userId",
-        "required": false,
-        "detail": "Default user id attached to events."
-      },
-      {
-        "name": "tags",
-        "required": false,
-        "detail": "Default tags (string map)."
-      },
-      {
-        "name": "httpTimeoutSeconds",
-        "required": false,
-        "default": "3.0",
-        "detail": "HTTP timeout for ingest requests."
-      },
-      {
-        "name": "minLevel",
-        "required": false,
-        "default": "debug",
-        "detail": "Minimum log severity the SDK keeps."
-      },
-      {
-        "name": "enforceDefaultLevel",
-        "required": false,
-        "default": "false",
-        "detail": "When true, the default minLevel cannot be lowered by a logger preset."
-      },
-      {
-        "name": "loggers",
-        "required": false,
-        "detail": "Per-logger presets."
-      },
-      {
-        "name": "beforeSend",
-        "required": false,
-        "detail": "Callback that may drop or edit an event before send."
-      },
-      {
-        "name": "ignoreErrors",
-        "required": false,
-        "detail": "Error patterns the SDK drops."
-      },
-      {
-        "name": "ignoreUrls",
-        "required": false,
-        "detail": "URL patterns the SDK ignores."
-      },
-      {
-        "name": "platform",
-        "required": false,
-        "default": "dart",
-        "detail": "Wire platform field: dart or flutter."
-      },
-      {
-        "name": "storage",
-        "required": false,
-        "detail": "Optional identity storage override."
-      },
-      {
-        "name": "platform",
-        "required": false,
-        "default": "flutter",
-        "detail": "Set to flutter by talaria_flutter."
-      }
-    ],
-    "source": "talaria_flutter wraps TalariaOptions from talaria; tracing, analytics, flags, and heatmaps come from project policy (GET /v1/sdk-config), not init."
+    }
   }
 }

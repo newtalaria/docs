@@ -53,7 +53,7 @@ The collector binary lives under `/container/application/.talaria`, with logs at
 Set these in the SiteHost control panel (not in git):
 
 - `TALARIA_API_KEY` — secret key with `logs:write` (and `monitors:write` if you register check-ins)
-- Leave `TALARIA_URL` unset on Talaria Cloud. The installer derives `https://ingest-<cell>.newtalaria.com` from the key for monitor registration (`POST /v1/monitors/{slug}/check-ins`). A `self` cell needs `TALARIA_URL` set to that origin. Collector export uses the same host plus `/otlp`.
+- Leave `TALARIA_URL` unset on Talaria Cloud. The installer derives `https://ingest-<cell>.newtalaria.com` from the key for monitor registration (`POST /v1/monitors/{slug}/check-ins`). A `self` cell needs `TALARIA_URL` set to that origin. Collector export uses the same host plus `/otlp`. On a local stack, set it to the local ingest origin (for example `http://127.0.0.1:8082`).
 - Leave secrets out of the repository
 
 ## Logs

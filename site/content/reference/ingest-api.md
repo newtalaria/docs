@@ -5,7 +5,7 @@ section: reference
 order: 20
 ---
 
-Official SDKs and the CLI speak this HTTP surface. The host is the cell ingest origin, for example `https://ingest-nz1.newtalaria.com`. Leave `url` unset in an official SDK on Talaria Cloud; it derives that origin from the key.
+Official SDKs and the CLI speak this HTTP surface. The host is the cell ingest origin, for example `https://ingest-nz1.newtalaria.com`. Leave `url` unset in an official SDK on Talaria Cloud; it derives that origin from the key. On a local stack or a self-hosted cell, set `url` (or `TALARIA_URL`) to its ingest origin: the key alone points at Talaria Cloud.
 
 OpenTelemetry exporters use a different path on the same host: [`https://ingest-nz1.newtalaria.com/otlp`](/reference/otlp/). Organisation read and write APIs live on [`https://api.newtalaria.com/api/v1`](/reference/openapi/) and do not accept project API keys. See [REST API](/reference/rest-v1/) for scopes and write semantics.
 

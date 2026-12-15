@@ -1,11 +1,16 @@
 ---
 title: Next.js
-description: Install @newtalaria/nextjs 0.6.1 with disjoint client and server entrypoints.
+description: Install @newtalaria/nextjs with disjoint client and server entrypoints.
 section: sdk
 order: 40
 ---
 
-`@newtalaria/nextjs` **0.6.1** supports Next.js 14–16. Install this package only — it pulls React (client) and Node (server).
+`@newtalaria/nextjs` supports Next.js 14–16. Install this package only — it pulls React (client) and Node (server).
+
+## Prerequisites and versions
+
+- Next.js 14, 15 or 16 (App Router or Pages Router) and React 18 or 19.
+- Package: `@newtalaria/nextjs` only. It pulls the React client and the Node server SDKs.
 
 ## Install
 
@@ -71,9 +76,9 @@ export default withTalariaConfig({
 });
 ```
 
-Leave `url` / `TALARIA_URL` unset on Talaria Cloud. The browser key must be `tal_pk_…`. The server key must be `tal_sk_…`. The API key decides the environment.
+Leave `url` / `TALARIA_URL` unset on Talaria Cloud. The browser key must be `tal_pk_…`. The server key must be `tal_sk_…`. The API key decides the environment. On a local stack or a self-hosted cell, set `url` (or `TALARIA_URL`) to its ingest origin: the key alone points at Talaria Cloud.
 
-## Verify
+## Check it worked
 
 ```ts
 import { Talaria } from '@newtalaria/nextjs/client';
@@ -89,6 +94,28 @@ Run this once, then open **Issues** in the [dashboard](https://one.newtalaria.co
 
 After `next build` compiles (Next 15.4+), the plugin can create the release (`POST /v1/releases`) and upload `.next/static` maps (`POST /v1/source-maps`) under `_next/static/…`, then delete the `.map` files. A failed upload never fails the build. To upload at deploy time instead, pass `{ uploadSourceMaps: false, hideSourceMaps: false }` and run `npx talaria-nextjs upload`.
 
-## Next
+## What you can turn on
+
+Errors are on from init. Tracing, analytics and sampling follow [project settings](/get-started/project-settings/), so you switch them on in the dashboard, not in code.
+
+- [Errors](/sdk/javascript/nextjs/errors/)
+- [Logs](/sdk/javascript/nextjs/logs/)
+- [Tracing](/sdk/javascript/nextjs/tracing/)
+- [Releases](/sdk/javascript/nextjs/releases/)
+- [Configuration](/sdk/javascript/nextjs/configuration/): every init option, generated from the SDK.
+
+Source maps upload at build time when `TALARIA_RELEASE_KEY` is set (see Releases and source maps above).
+
+## Keys
+
+The browser entry takes a publishable `tal_pk_…` key (`NEXT_PUBLIC_TALARIA_BROWSER_API_KEY`); the server and edge entries take a secret `tal_sk_…` key (`TALARIA_API_KEY`). Make one key pair per environment; the key decides the environment. On a local stack or a self-hosted cell, set `url` (or `TALARIA_URL`) to its ingest origin: the key alone points at Talaria Cloud. See [environments and API keys](/get-started/environments-and-api-keys/).
+
+## Troubleshooting
+
+- **Nothing in Issues:** check the key's environment matches the one you are viewing, and that the key is not revoked. Init never throws: a missing or invalid key disables the SDK and logs one warning.
+- **Local stack:** a key with no `url` sends to Talaria Cloud. Set `url` or `TALARIA_URL`.
+- More: [troubleshooting](/sdk/javascript/nextjs/troubleshooting/) and [fail-safe](/get-started/fail-safe/).
+
+## Next steps
 
 See `examples/next/` in the [talaria-js-sdk](https://github.com/newtalaria/talaria-js-sdk) repo for `global-error.tsx`, a Server Action, and a Route Handler. More: [configuration](/sdk/javascript/nextjs/configuration/), [errors](/sdk/javascript/nextjs/errors/), [tracing](/sdk/javascript/nextjs/tracing/).
