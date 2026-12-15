@@ -34,16 +34,23 @@ opentelemetry-instrument python app.py
 
 `opentelemetry-bootstrap` installs `opentelemetry-instrumentation-logging`, which sends standard `logging` records as OTel logs. Leave `OTEL_PYTHON_LOGGING_AUTO_INSTRUMENTATION_ENABLED` unset: current distros ignore it, and with it set no logs arrived in our check.
 
-A minimal app with one span and one log:
+A minimal app with one span, one log and one error:
 
 ```python
 import logging
 from opentelemetry import trace
 
+log = logging.getLogger("guide")
 tracer = trace.get_tracer("guide")
 with tracer.start_as_current_span("otel-guide-check"):
-    logging.getLogger("guide").warning("otel guide python log")
+    log.warning("otel guide python log")
+    try:
+        raise RuntimeError("otel guide python error")
+    except RuntimeError:
+        log.exception("otel guide python error")
 ```
+
+There is no capture call. An ERROR log that carries an exception (`log.exception(...)` inside `except`) becomes an issue under **Issues**; plain logs stay under **Logs**.
 
 `talaria init --stack python` writes the environment and prints `opentelemetry-instrument python app.py` as the next command. It does not pin a distro version for you.
 
@@ -59,6 +66,6 @@ A container reaches `127.0.0.1:8082` only with host networking (`--network host`
 
 ## Verify
 
-Checked on 15 December 2026 against a local stack (one span and one log arrived in Talaria) with `opentelemetry-distro` 0.67b1 (SDK 1.46.1).
+Checked on 15 December 2026 against a local stack (one span, one log and one issue arrived in Talaria, the issue about 12 s after the key was created) with `opentelemetry-distro` 0.67b1 (SDK 1.46.1).
 
 Start the app and send one request. Open **Performance** in the [dashboard](https://one.newtalaria.com) and filter by `service.name` = `your-service`. Logs show under **Logs** once they are on in [project settings](/get-started/project-settings/). Nothing there? Run `talaria verify`, then check the [status codes](/guides/collectors/otlp/#limits-and-status-codes).

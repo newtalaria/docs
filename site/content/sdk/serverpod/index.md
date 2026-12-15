@@ -23,13 +23,11 @@ dependencies:
 
 ## Initialise
 
-Pass `databaseInterceptor` to the `Serverpod` constructor — Serverpod does not allow swapping it later. `interceptDatabase` is a no-op until `TalariaServerpod.init` and until tracing is on.
+Edit the `Serverpod(...)` call in the generated `lib/server.dart` (Serverpod 4.2 shown; keep any arguments your template already passes). Pass `databaseInterceptor` to the `Serverpod` constructor — Serverpod does not allow swapping it later. `interceptDatabase` is a no-op until `TalariaServerpod.init` and until tracing is on.
 
 ```dart
 final pod = Serverpod(
   args,
-  Protocol(),
-  Endpoints(),
   databaseInterceptor: TalariaServerpod.interceptDatabase,
   experimentalFeatures: ExperimentalFeatures(
     diagnosticEventHandlers: [
@@ -44,7 +42,7 @@ await TalariaServerpod.init(TalariaOptions(
   apiKey: 'tal_sk_prod_nz1_…',
   release: '1.2.3',
   minLevel: SeverityLevel.warning,
-  tags: {'service': 'my_api'},
+  serviceName: 'my_api',
 ));
 
 TalariaServerpod.attach(pod);
