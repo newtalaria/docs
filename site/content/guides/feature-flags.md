@@ -9,7 +9,7 @@ Flags are defined in the project and evaluated by the SDK at runtime. Evaluation
 
 ## Evaluate in an official SDK
 
-JavaScript and Dart expose `Talaria.flags.boolVariation`, `stringVariation`, and `jsonVariation`. PHP uses `Talaria::flags()->boolVariation` (and the matching string and JSON helpers).
+JavaScript and Dart expose `Talaria.flags.boolVariation`, `stringVariation`, and `jsonVariation`. PHP (and the Laravel `Talaria` facade) uses `Talaria::flags()->boolVariation` (and the matching string and JSON helpers).
 
 ```ts
 const enabled = await Talaria.flags.boolVariation('checkout-v2', false);

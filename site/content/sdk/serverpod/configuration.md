@@ -27,8 +27,10 @@ order: 81
 | `defaultIntegrations` | `bool` | `true` |  | Install the zone and isolate error hooks. |
 | `userId` | `String?` |  |  | User id on every event. |
 | `storage` | `TalariaStorage?` | `memory` |  | Where the anonymous id and consent live; talaria_flutter passes SharedPreferences storage. |
+| `scrubFields` | `List&lt;String>` | `[]` |  | Extra key names whose values become [Filtered] in tags, extra and breadcrumbs, on top of the built-in list. Case and separators are ignored; a key that ends with a name matches. |
+| `offlineBufferSize` | `int?` | `off (Flutter: 100)` |  | Events kept in storage while the device is offline and sent on the next successful flush (at most 24 hours old). talaria_flutter turns it on with SharedPreferences storage. |
 
-Generated from `sdk-options.json` in [dunatron/talaria-dart-sdk](https://github.com/dunatron/talaria-dart-sdk/blob/99be53bcb180e4825ea2cdb86a7b741c97b9a677/sdk-options.json).
+Generated from `sdk-options.json` in [dunatron/talaria-dart-sdk](https://github.com/dunatron/talaria-dart-sdk/blob/f96397f532fec88658ec886a90beb6be462d649a/sdk-options.json).
 <!-- /generated:sdk-options -->
 
 `TalariaServerpod.init` takes the same `TalariaOptions` as [Dart](/sdk/dart/configuration/). `attach` registers a shutdown task that flushes spans when the server stops. If you shut down another way: `await Talaria.flush(); await Talaria.close();`.

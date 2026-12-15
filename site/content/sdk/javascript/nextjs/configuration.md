@@ -26,7 +26,7 @@ order: 41
 | `ignoreUrls` | `(string \| RegExp)[]` |  |  | Drop events when a stack frame URL matches. Secondary to `ignoreErrors`. |
 | `inAppAllowUrls` | `(string \| RegExp)[]` |  |  | Path substrings or RegExps that force stack frames `inApp: true` (checked after built-in denies / denyUrls). |
 | `inAppDenyUrls` | `(string \| RegExp)[]` |  |  | Path substrings or RegExps that force stack frames `inApp: false`. |
-| `inAppOrigins` | `string[]` |  |  | Extra origins treated as app code for `inApp` (exact origin strings). Same-origin (`window.location.origin`) is always included. Example: `['https://cdn.example.com']` for CDN-hosted app bundles. |
+| `inAppOrigins` | `string[]` |  |  |  |
 | `inlineStylesheet` | `boolean` | `false` |  | Embed accessible stylesheet rules into the snapshot (rrweb `inlineStylesheet`). Default `false` (smaller payloads; player re-fetches public CSS hrefs). Enable for auth-gated UIs (e.g. CMS admin) so same-origin CSS is captured while logged in. Cross-origin sheets without CORS still cannot be inlined. |
 | `loggers` | `Record&lt;string, LoggerPreset>` |  |  | Named logger presets for `Talaria.logger('name')` / `Talaria.logger({ name, ... })`. |
 | `maskAllInputs` | `boolean` | `true` |  | Passed to rrweb until a policy document replaces it. Default `true`. |
@@ -36,12 +36,13 @@ order: 41
 | `release` | `string` |  | TALARIA_RELEASE |  |
 | `remoteConfig` | `boolean` | `true` |  | Fetch the project policy (sampling, tracing, analytics). `false` skips the fetch and the SDK sends errors only. Default `true`. |
 | `replaysErrorAfterMs` | `number` | `15000` |  | How long to keep uploading after an error-sample hit (ms). - Default `15000` (~15s): cheap error clip, then finish and return to buffer mode. - `0`: Sentry-like — continue until the 5-minute max duration or page unload. |
+| `scrubFields` | `string[]` | `[]` |  | Extra key names whose values are replaced with `[Filtered]` in tags, extra and breadcrumb data, on top of the built-in list (password, token, secret, authorization, cookie, card fields…). Case and separators are ignored and a key that ends with a name matches. Default `[]`. |
 | `serviceName` | `string` | `browser` |  | `service.name` on events and spans (C09). Default `browser`. |
 | `tags` | `Record&lt;string, string>` |  |  | Tags merged into every captured event (per-call tags win on key conflict). |
 | `url` | `string` |  | TALARIA_URL | Ingest origin override. When omitted, the SDK derives `https://ingest-&lt;cell>.newtalaria.com` from the `tal_pk_` key. |
 | `userId` | `string` |  |  | Optional app user id attached to events / replay start. |
 
-Generated from `sdk-options.json` in [newtalaria/talaria-js-sdk](https://github.com/newtalaria/talaria-js-sdk/blob/96c68dbc0bf71e56c13034711da31d1dbfdedc9c/sdk-options.json).
+Generated from `sdk-options.json` in [newtalaria/talaria-js-sdk](https://github.com/newtalaria/talaria-js-sdk/blob/04d5f4aa8725b26d48fefcf0dfcda3645fb8a9ce/sdk-options.json).
 <!-- /generated:sdk-options -->
 
 ### Server (instrumentation.ts)
@@ -62,12 +63,32 @@ Generated from `sdk-options.json` in [newtalaria/talaria-js-sdk](https://github.
 | `release` | `string` |  | TALARIA_RELEASE |  |
 | `remoteConfig` | `boolean` | `true` |  | Fetch the project policy (sampling, tracing, analytics). `false` skips the fetch and the SDK sends errors only. Default `true`. |
 | `requestTimeoutMs` | `number` | `10000` |  | Abort a single ingest request after this many ms. Default 10000. |
+| `scrubFields` | `string[]` | `[]` |  | Extra key names whose values are replaced with `[Filtered]` in tags, extra and breadcrumb data, on top of the built-in list (password, token, secret, authorization, cookie, card fields…). Case and separators are ignored and a key that ends with a name matches. Default `[]`. |
 | `serviceName` | `string` |  | TALARIA_SERVICE_NAME | `service.name` on spans. Falls back to `TALARIA_SERVICE_NAME`, `OTEL_SERVICE_NAME`, then `node`. |
 | `tags` | `Record&lt;string, string>` |  |  |  |
 | `url` | `string` |  | TALARIA_URL | Ingest origin. When omitted, the SDK derives `https://ingest-&lt;cell>.newtalaria.com` from the API key. A `self` cell requires this or `TALARIA_URL`. |
 | `userId` | `string` |  |  |  |
 
-Generated from `sdk-options.json` in [newtalaria/talaria-js-sdk](https://github.com/newtalaria/talaria-js-sdk/blob/96c68dbc0bf71e56c13034711da31d1dbfdedc9c/sdk-options.json).
+Generated from `sdk-options.json` in [newtalaria/talaria-js-sdk](https://github.com/newtalaria/talaria-js-sdk/blob/04d5f4aa8725b26d48fefcf0dfcda3645fb8a9ce/sdk-options.json).
+<!-- /generated:sdk-options -->
+
+### Edge (talaria.edge.config.ts)
+
+The edge SDK sends errors and messages only, so it takes fewer options.
+
+<!-- generated:sdk-options sdk_js @newtalaria/nextjs/edge -->
+| Option | Type | Default | Environment | Description |
+| --- | --- | --- | --- | --- |
+| `apiKey` | `string` |  | TALARIA_API_KEY | `tal_pk_…` in the browser, `tal_sk_…` on the server. Node also reads `TALARIA_API_KEY` when this is omitted. |
+| `commitSha` | `string` |  | TALARIA_COMMIT_SHA |  |
+| `release` | `string` |  | TALARIA_RELEASE |  |
+| `scrubFields` | `string[]` | `[]` |  | Extra key names whose values are replaced with `[Filtered]` in tags, extra and breadcrumb data, on top of the built-in list (password, token, secret, authorization, cookie, card fields…). Case and separators are ignored and a key that ends with a name matches. Default `[]`. |
+| `serviceName` | `string` | `unset` | TALARIA_SERVICE_NAME | Service name on edge events (the `service` tag). Falls back to `TALARIA_SERVICE_NAME`, then `OTEL_SERVICE_NAME`. Default unset. |
+| `tags` | `Record&lt;string, string>` |  |  |  |
+| `url` | `string` |  | TALARIA_URL | Ingest origin. When omitted, the SDK derives `https://ingest-&lt;cell>.newtalaria.com` from the API key. A `self` cell requires this or `TALARIA_URL`. |
+| `userId` | `string` |  |  |  |
+
+Generated from `sdk-options.json` in [newtalaria/talaria-js-sdk](https://github.com/newtalaria/talaria-js-sdk/blob/04d5f4aa8725b26d48fefcf0dfcda3645fb8a9ce/sdk-options.json).
 <!-- /generated:sdk-options -->
 
 - Browser: `initClient` in `instrumentation-client.ts` with `NEXT_PUBLIC_TALARIA_BROWSER_API_KEY` (`tal_pk_…` only).

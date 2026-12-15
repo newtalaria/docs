@@ -21,6 +21,7 @@ order: 91
 | `beforeSend` | `callable\|null` |  |  | Change or drop (return null) an event before it is sent. Runs after the default scrubber. |
 | `ignoreErrors` | `list&lt;string>` | `[]` |  | Drop events whose message matches. |
 | `ignoreUrls` | `list&lt;string>` | `[]` |  | Drop events from matching request URLs. |
+| `scrubFields` | `list&lt;string>` | `[]` |  | Extra key names whose values become [Filtered] in tags, extra and breadcrumbs, on top of the built-in list. Case and separators are ignored; a key that ends with a name matches. |
 | `maxBatchSize` | `int` | `50` |  | Events per /v1/events request. |
 | `flushIntervalMs` | `int` | `2000` |  | Longest an event waits before a partial batch is sent; 0 sends at shutdown or flush(). |
 | `httpTimeoutSeconds` | `float` | `3.0` |  | Timeout for one ingest request (at least 0.5). |
@@ -29,7 +30,7 @@ order: 91
 | `anonymousId` | `string\|null` |  |  | Visitor id for analytics. |
 | `sessionId` | `string\|null` |  |  | Session id on every event. |
 
-Generated from `sdk-options.json` in [newtalaria/talaria-php-sdk](https://github.com/newtalaria/talaria-php-sdk/blob/4021c9751e3654a46a2aa181c4c51e3620bd6d10/sdk-options.json).
+Generated from `sdk-options.json` in [newtalaria/talaria-php-sdk](https://github.com/newtalaria/talaria-php-sdk/blob/48a5debfd94287716b2667749f158c977e18424b/sdk-options.json).
 
 The project policy controls `sampleRate`, `enableTracing`, `tracesSampleRate`, `enableAnalytics`; passing them in init has no effect.
 <!-- /generated:sdk-options -->

@@ -72,7 +72,15 @@ Errors are on from init. Tracing, analytics and sampling follow [project setting
 - [Releases](/sdk/serverpod/releases/)
 - [Configuration](/sdk/serverpod/configuration/): every init option, generated from the SDK.
 
-Endpoint calls become spans; use `Talaria.checkIn` for FutureCall and cron check-ins.
+Endpoint calls become spans. For a FutureCall or cron job, wrap the work in `Talaria.withMonitor`: it reports `in_progress`, then `ok` or `error`, and rethrows.
+
+```dart
+class NightlyReport extends FutureCall {
+  @override
+  Future<void> invoke(Session session, SerializableModel? object) =>
+      Talaria.withMonitor('nightly-report', () => buildReport(session));
+}
+```
 
 ## Keys
 
