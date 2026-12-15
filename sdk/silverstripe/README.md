@@ -50,7 +50,7 @@ Use a development secret key locally and a production secret key on the live sit
 ### 1. Quick setup
 
 ```bash
-composer require talaria/silverstripe:^3.0
+composer require talaria/silverstripe:dev-main talaria/talaria:dev-main
 ```
 
 ```env
@@ -72,7 +72,7 @@ Leave `url` and `TALARIA_URL` unset on Talaria Cloud. The SDK derives `https://i
 ### 2. Install
 
 ```bash
-composer require talaria/silverstripe:^3.0
+composer require talaria/silverstripe:dev-main talaria/talaria:dev-main
 ```
 
 ### 3. Initialization

@@ -29,7 +29,7 @@ Mint and revoke organisation tokens in the dashboard under **Org settings → AP
 
 See [REST API](/reference/rest-v1/) for scopes, idempotency, `If-Match`, and write bodies.
 
-This routes table matches the public OpenAPI document (Talaria Public REST API 1.0.0).
+This routes table matches the public OpenAPI document (Talaria Public REST API 1.1.0).
 
 ## Routes
 
@@ -39,9 +39,17 @@ This routes table matches the public OpenAPI document (Talaria Public REST API 1
 | POST | `/api/v1/exports` | Start an NDJSON export |
 | GET | `/api/v1/exports/download` | Download a signed export (expires in 24 hours) |
 | GET | `/api/v1/exports/{exportId}` | Get export status and signed URL |
+| GET | `/api/v1/incidents` | List incidents for the API key organisation (requires incidents:read) |
+| POST | `/api/v1/incidents` | Create an incident manually (requires incidents:write on a tal_sk_ key) |
+| GET | `/api/v1/incidents/{incidentNumber}` | Get an incident by display number (requires incidents:read) |
+| POST | `/api/v1/incidents/{incidentNumber}/ack` | Acknowledge an incident (requires incidents:write) |
+| POST | `/api/v1/incidents/{incidentNumber}/notes` | Add a note to an incident (requires incidents:write) |
+| POST | `/api/v1/incidents/{incidentNumber}/resolve` | Resolve an incident (requires incidents:write) |
 | GET | `/api/v1/issues` | List issues |
+| GET | `/api/v1/llm/calls` | List LLM calls for the API key project (requires spans:write on tal_pk_ or tal_sk_ keys) |
 | GET | `/api/v1/logs` | List logs |
 | GET | `/api/v1/metrics` | List metrics |
+| GET | `/api/v1/oncall/now` | Who is on call for a schedule now (requires oncall:read; scheduleId query parameter required) |
 | GET | `/api/v1/openapi.json` | OpenAPI document generated from Dart types |
 | GET | `/api/v1/organization` | Get the authenticated organisation |
 | GET | `/api/v1/projects` | List projects |
@@ -49,11 +57,13 @@ This routes table matches the public OpenAPI document (Talaria Public REST API 1
 | DELETE | `/api/v1/projects/{projectId}` | Delete a project (requires If-Match) |
 | GET | `/api/v1/projects/{projectId}` | Get a project |
 | PATCH | `/api/v1/projects/{projectId}` | Update a project (requires If-Match) |
-| GET | `/api/v1/projects/{projectId}/alerts` | List alerts for a project |
-| POST | `/api/v1/projects/{projectId}/alerts` | Create an alert (idempotent by name within the project; requires write scope) |
-| DELETE | `/api/v1/projects/{projectId}/alerts/{alertId}` | Delete an alert (requires If-Match) |
-| GET | `/api/v1/projects/{projectId}/alerts/{alertId}` | Get an alert |
-| PATCH | `/api/v1/projects/{projectId}/alerts/{alertId}` | Update an alert (requires If-Match) |
+| GET | `/api/v1/projects/{projectId}/alerts` | List QuerySpec alert rules for a project |
+| POST | `/api/v1/projects/{projectId}/alerts` | Create a QuerySpec alert rule (requires write scope) |
+| POST | `/api/v1/projects/{projectId}/alerts/test` | Dry-run a QuerySpec alert rule body (decision only, no notify) |
+| DELETE | `/api/v1/projects/{projectId}/alerts/{alertId}` | Delete a QuerySpec alert rule (requires If-Match) |
+| GET | `/api/v1/projects/{projectId}/alerts/{alertId}` | Get a QuerySpec alert rule |
+| PATCH | `/api/v1/projects/{projectId}/alerts/{alertId}` | Update a QuerySpec alert rule (requires If-Match) |
+| POST | `/api/v1/projects/{projectId}/alerts/{alertId}/test` | Dry-run a stored QuerySpec alert rule (decision only, no notify) |
 | GET | `/api/v1/projects/{projectId}/api-keys` | List client API keys for a project (no secret values) |
 | POST | `/api/v1/projects/{projectId}/api-keys` | Create a client API key (idempotent by name among non-revoked; plaintext keyValue returned once on create only; requires write scope) |
 | DELETE | `/api/v1/projects/{projectId}/api-keys/{apiKeyId}` | Revoke a client API key (requires If-Match) |
@@ -64,6 +74,10 @@ This routes table matches the public OpenAPI document (Talaria Public REST API 1
 | DELETE | `/api/v1/projects/{projectId}/monitors/{monitorId}` | Delete a monitor (requires If-Match) |
 | GET | `/api/v1/projects/{projectId}/monitors/{monitorId}` | Get a monitor |
 | PATCH | `/api/v1/projects/{projectId}/monitors/{monitorId}` | Update a monitor by kind (uptime probe fields, or cron/heartbeat schedule fields; requires If-Match). Does not rotate monitorToken. |
+| POST | `/api/v1/query` | Run a QuerySpec against scoped ClickHouse telemetry |
+| POST | `/api/v1/query/explain` | Compile a QuerySpec to SQL without executing it |
+| GET | `/api/v1/query/fields` | Describe queryable fields, aggregations, and attribute keys for a signal |
+| POST | `/api/v1/query/sql` | Run a single read-only SELECT over scoped envelope tables |
 | GET | `/api/v1/reports` | List saved reports |
 | POST | `/api/v1/reports/run` | Run an AN0 ReportSpec |
 | GET | `/api/v1/reports/{reportId}` | Get a saved report |

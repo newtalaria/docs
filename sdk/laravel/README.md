@@ -50,7 +50,7 @@ It requires PHP 8.1.
 ### 1. Quick setup
 
 ```bash
-composer require talaria/laravel:^3.0
+composer require talaria/laravel:dev-main talaria/talaria:dev-main
 ```
 
 ```env
@@ -71,7 +71,7 @@ Throw in a route. The exception handler's `reportable` hook calls `captureExcept
 ### 2. Install
 
 ```bash
-composer require talaria/laravel:^3.0
+composer require talaria/laravel:dev-main talaria/talaria:dev-main
 ```
 
 ### 3. Initialization

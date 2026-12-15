@@ -52,7 +52,7 @@ Store `TALARIA_API_KEY` in the environment.
 ### 1. Quick setup
 
 ```bash
-npm install @newtalaria/node
+npm install @newtalaria/node@dev
 ```
 
 ```javascript
@@ -73,7 +73,7 @@ The key decides the environment. This SDK logs one warning when the key is a pub
 ### 2. Install
 
 ```bash
-npm install @newtalaria/node
+npm install @newtalaria/node@dev
 ```
 
 ### 3. Initialization

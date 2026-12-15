@@ -58,7 +58,7 @@ Do not pass `environment` in init.
 ### 1. Quick setup
 
 ```bash
-npm install @newtalaria/nextjs
+npm install @newtalaria/nextjs@dev
 ```
 
 Client (`instrumentation-client.ts`). `NEXT_PUBLIC_` values are inlined into the browser bundle. The publishable key decides the environment. Leave `url` unset on Talaria Cloud. Set `url` or `NEXT_PUBLIC_TALARIA_URL` only for a custom domain.
@@ -110,7 +110,7 @@ Send a client exception and confirm with `search_issues` and `environment: devel
 ### 2. Install
 
 ```bash
-npm install @newtalaria/nextjs
+npm install @newtalaria/nextjs@dev
 ```
 
 ### 3. Initialization

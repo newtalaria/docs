@@ -1,16 +1,17 @@
 ---
 title: Guides
-description: How-tos for collectors, OpenTelemetry quickstarts, and other jobs.
+description: How-tos for collectors, OpenTelemetry quickstarts, product modules, query language, and other jobs.
 section: guides
 order: 10
 ---
 
-Guides are job-shaped. Start with a collector if you want logs or host signals next to your SDK events.
+Guides are job-shaped. Start with a collector if you want logs, traces, or host metrics next to your SDK signals, then open a module guide for the product area you are configuring.
 
 ## Collectors
 
 - [Collectors overview](/guides/collectors/)
 - [OTLP/HTTP](/guides/collectors/otlp/)
+- [OTLP/gRPC](/guides/collectors/otlp-grpc/) (opt-in; HTTP stays the default)
 - [Kubernetes](/guides/collectors/kubernetes/)
 - [SiteHost containers](/guides/collectors/sitehost/)
 - [SiteHost case study](/guides/collectors/sitehost-case-study/)
@@ -25,14 +26,33 @@ These stacks do not have an official Talaria SDK. Point the upstream OpenTelemet
 - [Go](/guides/collectors/go/)
 - [.NET](/guides/collectors/dotnet/)
 
-If you already export OTLP, change only the endpoint, protocol, and headers — see [OTLP/HTTP](/guides/collectors/otlp/).
+If you already export OTLP, change only the endpoint, protocol, and headers — see [OTLP/HTTP](/guides/collectors/otlp/) or [OTLP/gRPC](/guides/collectors/otlp-grpc/) when you need gRPC.
 
-## Features
+## Product modules
 
-- [Analytics](/guides/analytics/)
-- [Feature flags](/guides/feature-flags/)
+v2 modules share one envelope and one [query layer](/guides/query-language/). Dashboard, MCP, and REST expose the same data where it makes sense.
+
+**Core telemetry** (logs, traces, metrics, errors) lands through collectors and SDKs; explore it with the [query language](/guides/query-language/) and the dashboard explorers.
+
+| Module | Guide |
+| --- | --- |
+| Status pages | [Status pages](/guides/status-pages/) |
+| On-call lite | [On-call and incidents](/guides/on-call-and-incidents/) |
+| LLM observability | [LLM observability](/guides/llm-observability/) |
+| Session replay and RUM | [Session replay and RUM](/guides/session-replay-and-rum/) |
+| Product analytics | [Analytics](/guides/analytics/) |
+
+## Query language
+
+Structured search, QuerySpec, and read-only SQL across signals:
+
+- [Query language](/guides/query-language/)
+
+## Features and cross-cutting jobs
+
 - [Monitors](/guides/monitors/)
 - [Releases](/guides/releases/)
+- [Feature flags](/guides/feature-flags/)
 - [Runtime](/guides/runtime/)
 - [Source maps](/guides/source-maps/)
 - [Cookie banners](/guides/cookie-banners/)

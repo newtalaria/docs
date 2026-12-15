@@ -10,8 +10,10 @@ order: 110
 ## Install
 
 ```bash
-composer require talaria/silverstripe:^3.0
+composer require talaria/silverstripe:dev-main talaria/talaria:dev-main
 ```
+
+Until GA the PHP SDK installs from `dev-main`. Name `talaria/talaria:dev-main` as well as the adapter: Composer ignores a dependency's own `dev-main` flag, so the project root has to require both. `dev-main` moves with every push; use `dev-main#<sha>` for a reproducible build. The stable 3.x tags stay available.
 
 ## Initialise
 

@@ -55,7 +55,7 @@ The key decides the environment.
 3. Confirm it with MCP `search_issues` and `environment: development`, or open Issues in the dashboard.
 
 ```bash
-npm install @newtalaria/browser
+npm install @newtalaria/browser@dev
 ```
 
 ```javascript
@@ -81,7 +81,7 @@ await Talaria.flush();
 ### 2. Install
 
 ```bash
-npm install @newtalaria/browser
+npm install @newtalaria/browser@dev
 ```
 
 Node.js services use [`@newtalaria/node`](../node/README.md). Do not install `@newtalaria/core` on its own.

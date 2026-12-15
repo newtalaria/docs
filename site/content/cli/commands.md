@@ -26,6 +26,12 @@ Install from [get.newtalaria.com/cli](https://get.newtalaria.com/cli), then run 
 | `talaria docs get <path>` | Print one docs page (MCP get_doc) |
 | `talaria docs search <query>` | Search Talaria docs (MCP search_docs) |
 | `talaria doctor [path]` | Static setup checks. --fix only edits .gitignore and an env key name |
+| `talaria incident` | List and manage incidents over the public REST API |
+| `talaria incident ack <number>` | POST /api/v1/incidents/{number}/ack |
+| `talaria incident get <number>` | GET /api/v1/incidents/{number} |
+| `talaria incident list` | GET /api/v1/incidents |
+| `talaria incident note <number> <text>` | POST /api/v1/incidents/{number}/notes |
+| `talaria incident resolve <number>` | POST /api/v1/incidents/{number}/resolve |
 | `talaria init [path]` | Install the Talaria SDK for an official app stack |
 | `talaria issue` | Read a Talaria issue |
 | `talaria issue brief <id>` | Print the agentBrief for an issue (UUID or short ref) |
@@ -39,6 +45,8 @@ Install from [get.newtalaria.com/cli](https://get.newtalaria.com/cli), then run 
 | `talaria mcp list` | Show MCP config, skills, and the AGENTS.md block for each client |
 | `talaria mcp remove` | Remove Talaria MCP config, skills, and the AGENTS.md block |
 | `talaria mcp serve` | Serve the Talaria MCP over stdio using the CLI login |
+| `talaria oncall` | On-call schedule queries over the public REST API |
+| `talaria oncall now` | GET /api/v1/oncall/now for a schedule |
 | `talaria projects` | Create a project in the signed-in organisation |
 | `talaria projects create <name>` | Create a project. Prints the id and name, never a key. |
 | `talaria releases` | Record a release, its commits, and a deploy |

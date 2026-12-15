@@ -1,3 +1,3 @@
 ```bash
-composer require talaria/laravel:^3.0
+composer require talaria/laravel:dev-main talaria/talaria:dev-main
 ```

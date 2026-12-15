@@ -1,11 +1,11 @@
 ---
 title: OTLP/HTTP
-description: Point an OpenTelemetry SDK or Collector at Talaria over OTLP/HTTP. gRPC is not supported.
+description: Point an OpenTelemetry SDK or Collector at Talaria over OTLP/HTTP. The default path; OTLP/gRPC is opt-in.
 section: guides
 order: 30
 ---
 
-Talaria accepts OpenTelemetry Protocol (OTLP) data over **HTTP only** (protobuf or JSON). gRPC is not supported.
+Talaria accepts OpenTelemetry Protocol (OTLP) over **HTTP** by default (protobuf or JSON). For OTLP/gRPC on port 443, see [OTLP/gRPC](/guides/collectors/otlp-grpc/).
 
 ## Endpoint
 
@@ -36,11 +36,11 @@ export OTEL_EXPORTER_OTLP_ENDPOINT="https://ingest-nz1.newtalaria.com/otlp"
 export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Bearer ${TALARIA_API_KEY}"
 ```
 
-`TALARIA_API_KEY` must be a **secret** key (`tal_sk_<env>_<cell>_…`) when you send logs (`logs:write`). Leave the placeholder in the shell; do not commit a real key. Protocol is `http/protobuf` only for this recipe — Talaria does not accept gRPC. The endpoint is the OTLP **base** URL; the SDK or collector appends `/v1/traces`, `/v1/logs`, and `/v1/metrics`.
+`TALARIA_API_KEY` must be a **secret** key (`tal_sk_<env>_<cell>_…`) when you send logs (`logs:write`). Leave the placeholder in the shell; do not commit a real key. This recipe uses `http/protobuf`. The endpoint is the OTLP **base** URL; the SDK or collector appends `/v1/traces`, `/v1/logs`, and `/v1/metrics`.
 
 ## Collector exporter
 
-The CLI generates this shape (encoding `proto`, gzip, Bearer token from `TALARIA_API_KEY`, HTTP/2 pings):
+With default `ingest.protocol: otlphttp`, the CLI generates this shape (encoding `proto`, gzip, Bearer token from `TALARIA_API_KEY`, HTTP/2 pings). For gRPC, use `talaria collector init --protocol grpc` and follow [OTLP/gRPC](/guides/collectors/otlp-grpc/).
 
 ```yaml
 exporters:

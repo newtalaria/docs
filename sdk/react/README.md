@@ -51,7 +51,7 @@ Pass the key from the build, not from a Node `process.env` read at runtime in th
 ### 1. Quick setup
 
 ```bash
-npm install @newtalaria/react
+npm install @newtalaria/react@dev
 ```
 
 Init once, before `createRoot`. The API key is a public client ingest credential. A bundler may inline it at build time. The key decides the environment. This SDK refuses a secret `tal_sk_` key or a `tal_mon_` token at init.
@@ -81,7 +81,7 @@ Confirm with MCP `search_issues` and `environment: development`.
 ### 2. Install
 
 ```bash
-npm install @newtalaria/react
+npm install @newtalaria/react@dev
 ```
 
 ### 3. Initialization

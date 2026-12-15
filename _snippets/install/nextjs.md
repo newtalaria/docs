@@ -1,3 +1,3 @@
 ```bash
-npm install @newtalaria/nextjs
+npm install @newtalaria/nextjs@dev
 ```
