@@ -66,6 +66,7 @@ function escapeCell(value) {
   return String(value ?? "")
     .replace(/\s+/g, " ")
     .replace(/\|/g, "\\|")
+    .replace(/</g, "&lt;")
     .trim();
 }
 
@@ -233,42 +234,83 @@ function cliPage() {
   return lines.join("\n");
 }
 
-function sdkConfigPage() {
+const SDK_PACKAGES = [
+  // [source, package, heading, page]
+  ["sdk_js", "@newtalaria/browser", "Browser, React and Next.js client", "/sdk/javascript/configuration/"],
+  ["sdk_js", "@newtalaria/node", "Node.js and Next.js server", "/sdk/javascript/node/configuration/"],
+  ["sdk_js", "@newtalaria/nextjs/edge", "Next.js edge runtime", "/sdk/javascript/nextjs/configuration/"],
+  ["sdk_php", "talaria/talaria", "PHP, Laravel and Silverstripe", "/sdk/php/configuration/"],
+  ["sdk_dart", "talaria", "Dart, Flutter and Serverpod", "/sdk/dart/configuration/"],
+];
+
+function sdkPackage(source, pkg) {
   const snap = readJson("sdk-options.json");
+  const s = snap.sources?.[source];
+  const p = s?.packages?.[pkg];
+  if (!p?.options) throw new Error("generate-reference: " + pkg + " has no options in _data/reference/sdk-options.json (" + source + ")");
+  return { ...p, repo: s.repo, sha: s.sha };
+}
+
+function optionsTable(source, pkg) {
+  const p = sdkPackage(source, pkg);
+  const lines = ["| Option | Type | Default | Environment | Description |", "| --- | --- | --- | --- | --- |"];
+  for (const o of p.options) {
+    const def = o.default ? "`" + escapeCell(o.default) + "`" : o.required ? "required" : "";
+    const env = o.env ? escapeCell(o.env) : "";
+    lines.push("| `" + o.name + "` | `" + escapeCell(o.type) + "` | " + def + " | " + env + " | " + escapeCell(nz(o.description)) + " |");
+  }
+  lines.push("", "Generated from `sdk-options.json` in [" + p.repo + "](https://github.com/" + p.repo + "/blob/" + p.sha + "/sdk-options.json).");
+  if (p.policyControlled?.length) {
+    lines.push("", "The project policy controls " + p.policyControlled.map((n) => "`" + n + "`").join(", ") + "; passing them in init has no effect.");
+  }
+  return lines.join("\n");
+}
+
+function sdkConfigPage() {
   const lines = [
     "---",
     "title: SDK configuration options",
-    "description: Init options for the JavaScript, PHP, Dart, and Flutter SDKs.",
+    "description: Init options for the JavaScript, PHP and Dart SDKs, generated from each SDK repo.",
     "section: reference",
     "order: 50",
     "---",
     "",
-    "Init options for the official SDKs. Tracing, analytics, replay, flags, and sample rates also come from project policy via `GET /v1/sdk-config`. Leave `url` unset on Talaria Cloud; the SDK derives `https://ingest-<cell>.newtalaria.com` from the key. Cloud OTLP is `https://ingest-nz1.newtalaria.com/otlp`.",
+    "Init options for the official SDKs, generated from the `sdk-options.json` each SDK repo exports. Sampling, tracing, analytics, replay and flags come from project policy (`GET /v1/sdk-config`), not init. Leave `url` unset on Talaria Cloud: the SDK derives `https://ingest-<cell>.newtalaria.com` from the key. Against the local stack, set `url` (or `TALARIA_URL`) to the local ingest origin.",
     "",
   ];
-  const order = [
-    ["javascript", "JavaScript", "/sdk/javascript/configuration/"],
-    ["php", "PHP", "/sdk/php/configuration/"],
-    ["dart", "Dart", "/sdk/dart/configuration/"],
-    ["flutter", "Flutter", "/sdk/flutter/configuration/"],
-  ];
-  for (const [id, heading, href] of order) {
-    const s = snap[id];
-    if (!s) continue;
-    lines.push(`## ${heading}`, "");
-    lines.push(`Package: \`${s.package}\`.`, "");
-    lines.push("| Option | Required | Default | Description |", "| --- | --- | --- | --- |");
-    const seen = new Set();
-    for (const o of s.options) {
-      if (seen.has(o.name)) continue;
-      seen.add(o.name);
-      const def = o.default ? `\`${escapeCell(o.default)}\`` : "";
-      lines.push(`| \`${o.name}\` | ${o.required ? "yes" : ""} | ${def} | ${escapeCell(nz(o.detail))} |`);
-    }
-    lines.push("");
-    lines.push(`Full page: [${heading} configuration](${href}).`, "");
+  for (const [source, pkg, heading, href] of SDK_PACKAGES) {
+    lines.push("## " + heading, "", "Package: `" + pkg + "`. Full page: [configuration](" + href + ").", "", optionsTable(source, pkg), "");
   }
   return lines.join("\n");
+}
+
+/** Fill <!-- generated:sdk-options SOURCE PACKAGE --> blocks in hand-written pages. */
+function fillOptionBlocks() {
+  const root = path.join(site, "content/sdk");
+  const files = [];
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) walk(full);
+      else if (e.name.endsWith(".md")) files.push(full);
+    }
+  };
+  walk(root);
+  const re = /<!-- generated:sdk-options (\S+) (\S+) -->\n[\s\S]*?<!-- \/generated:sdk-options -->/g;
+  for (const file of files) {
+    const prev = fs.readFileSync(file, "utf8");
+    const next = prev.replace(re, (_, source, pkg) =>
+      "<!-- generated:sdk-options " + source + " " + pkg + " -->\n" + optionsTable(source, pkg) + "\n<!-- /generated:sdk-options -->",
+    );
+    if (next === prev) continue;
+    const rel = path.relative(path.join(site, "content"), file);
+    if (check) {
+      console.error("generate-reference: " + rel + " has a stale sdk-options block");
+      process.exitCode = 1;
+    } else {
+      fs.writeFileSync(file, next);
+    }
+  }
 }
 
 writePage("reference/mcp-tools.md", mcpPage());
@@ -276,6 +318,7 @@ writePage("reference/errors.md", errorsPage());
 writePage("reference/openapi.md", openapiPage());
 writePage("cli/commands.md", cliPage());
 writePage("reference/sdk-config.md", sdkConfigPage());
+fillOptionBlocks();
 
 if (check && process.exitCode) {
   console.error("generate-reference: run node site/scripts/generate-reference.mjs and commit the pages");

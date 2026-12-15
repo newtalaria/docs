@@ -36,7 +36,7 @@ The API body is plain JSON, not an `input` wrapper:
 
 Release names cannot contain `/`. Replace slashes in a git ref with `-` before you upload.
 
-There is no published `newtalaria/release` GitHub Action. Call the CLI from your existing workflow.
+On GitHub, `talaria init --ci github` writes the whole release workflow. See [GitHub Actions](/guides/github-actions/).
 
 ## Dart and Flutter symbols
 

@@ -7,7 +7,7 @@ order: 50
 
 Forward logs from a SiteHost PHP container to Talaria with an **in-container** OpenTelemetry Collector under supervisord. Run the collector inside the container; a sidecar container cannot read `/container/logs`.
 
-The supported baseline is below. OTLP is HTTP only (no gRPC). Egress is port 443. For the verification record, image assumptions, and limits, see the [SiteHost case study](/guides/collectors/sitehost-case-study/).
+The supported baseline is below. Export defaults to OTLP/HTTP on port 443; [OTLP/gRPC](/guides/collectors/otlp-grpc/) is opt-in (`talaria collector init --protocol grpc`). For the verification record, image assumptions, and limits, see the [SiteHost case study](/guides/collectors/sitehost-case-study/).
 
 ## Supported baseline
 
@@ -17,9 +17,9 @@ The supported image is **Ubuntu 24.04**, **PHP 8.2**, **Apache**, and **supervis
 
 - A SiteHost PHP container that matches the baseline
 - A project **secret** key with `logs:write`, set only as a container environment variable (`tal_sk_<env>_<cell>_…`). Restart the container after changing env vars
-- The `talaria/silverstripe` package if you want the SiteHost installer and optional probe (`composer require talaria/silverstripe:^3.0`, current release **3.0.3**)
+- The `talaria/silverstripe` package if you want the SiteHost installer and optional probe (`composer require talaria/silverstripe:dev-main talaria/talaria:dev-main`, until GA)
 
-OTLP is HTTP only (protobuf or JSON, gzip allowed). There is no gRPC ingest. Egress is **443** to `https://ingest-nz1.newtalaria.com/otlp` (or `https://ingest-<cell>.newtalaria.com/otlp` for another cell).
+The sitehost installer path uses OTLP/HTTP (protobuf or JSON, gzip allowed) on egress port **443** to `https://ingest-nz1.newtalaria.com/otlp` (or `https://ingest-<cell>.newtalaria.com/otlp` for another cell). For opt-in OTLP/gRPC on 443, see [OTLP/gRPC](/guides/collectors/otlp-grpc/).
 
 ## Install
 
@@ -53,7 +53,7 @@ The collector binary lives under `/container/application/.talaria`, with logs at
 Set these in the SiteHost control panel (not in git):
 
 - `TALARIA_API_KEY` — secret key with `logs:write` (and `monitors:write` if you register check-ins)
-- Leave `TALARIA_URL` unset on Talaria Cloud. The installer derives `https://ingest-<cell>.newtalaria.com` from the key for monitor registration (`POST /v1/monitors/{slug}/check-ins`). A `self` cell needs `TALARIA_URL` set to that origin. Collector export uses the same host plus `/otlp`.
+- Leave `TALARIA_URL` unset on Talaria Cloud. The installer derives `https://ingest-<cell>.newtalaria.com` from the key for monitor registration (`POST /v1/monitors/{slug}/check-ins`). A `self` cell needs `TALARIA_URL` set to that origin. Collector export uses the same host plus `/otlp`. On a local stack, set it to the local ingest origin (for example `http://127.0.0.1:8082`).
 - Leave secrets out of the repository
 
 ## Logs

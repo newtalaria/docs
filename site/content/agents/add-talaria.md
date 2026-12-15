@@ -12,7 +12,7 @@ Use this runbook after the client is connected (see [MCP](/agents/mcp/)). The gr
 3. `get_connection` and announce the user and organisation. Ask before creating a project or a key.
 4. On yes, call `setup_project` with `confirmed: true` on a URL **without** `?readonly=true`. It creates or reuses a project and can return a development key.
 5. Wire the official SDK from the [SDK hub](/sdk/) for that stack, or the [OpenTelemetry quickstarts](/guides/) if there is no official SDK. The key decides the environment. Do not pass `environment` in init.
-6. `send_test_event`, then verify with `search_events` / `search_issues`.
+6. `send_test_event`, then verify with `wait_for_event` or `query` (events) and `search_issues`.
 
 `create_api_key` mints a publishable key into the tool result, or returns a reveal URL for a secret, collector, or release key and never the value itself.
 

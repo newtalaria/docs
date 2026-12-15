@@ -62,9 +62,6 @@ redirects:
   - { from: /agents/triage-issues, to: /agents/triage-issues/ }
   - { from: /agents/mcp, to: /agents/mcp/ }
   - { from: /features, to: /guides/ }
-  - { from: /features/analytics, to: /guides/analytics/ }
-  - { from: /features/feature-flags, to: /guides/feature-flags/ }
-  - { from: /features/monitors, to: /guides/monitors/ }
   - { from: /analytics, to: /guides/analytics/ }
   - { from: /analytics/setup, to: /guides/analytics/ }
   - { from: /analytics/consent, to: /guides/cookie-banners/ }
@@ -109,8 +106,6 @@ redirects:
   - { from: /get-started/fail-safe, to: /get-started/fail-safe/ }
   - { from: /guides/cookie-banners, to: /guides/cookie-banners/ }
   - { from: /guides/source-maps, to: /guides/source-maps/ }
-  - { from: /features/releases, to: /guides/releases/ }
-  - { from: /features/runtime, to: /guides/runtime/ }
   - { from: /reference/openapi, to: /reference/openapi/ }
   - { from: /reference/rest-v1, to: /reference/rest-v1/ }
   - { from: /reference/errors, to: /reference/errors/ }
@@ -166,3 +161,20 @@ redirects:
   - { from: /sdk/silverstripe/releases, to: /sdk/silverstripe/releases/ }
   - { from: /sdk/silverstripe/fail-safe, to: /sdk/silverstripe/fail-safe/ }
   - { from: /sdk/silverstripe/troubleshooting, to: /sdk/silverstripe/troubleshooting/ }
+  # v2 module guides, collector quickstarts, and retired slugs (M8.2).
+  - { from: /guides/analytics, to: /guides/analytics/ }
+  - { from: /guides/feature-flags, to: /guides/feature-flags/ }
+  - { from: /guides/status-pages, to: /guides/status-pages/ }
+  - { from: /guides/on-call-and-incidents, to: /guides/on-call-and-incidents/ }
+  - { from: /guides/llm-observability, to: /guides/llm-observability/ }
+  - { from: /guides/session-replay-and-rum, to: /guides/session-replay-and-rum/ }
+  - { from: /guides/query-language, to: /guides/query-language/ }
+  - { from: /guides/collectors, to: /guides/collectors/ }
+  - { from: /guides/collectors/otlp, to: /guides/collectors/otlp/ }
+  - { from: /guides/collectors/otlp-grpc, to: /guides/collectors/otlp-grpc/ }
+  - { from: /guides/collectors/dotnet, to: /guides/collectors/dotnet/ }
+  - { from: /guides/collectors/go, to: /guides/collectors/go/ }
+  - { from: /guides/collectors/java, to: /guides/collectors/java/ }
+  - { from: /guides/collectors/python, to: /guides/collectors/python/ }
+  - { from: /guides/collectors/fastapi, to: /guides/collectors/fastapi/ }
+  - { from: /guides/collectors/sitehost-case-study, to: /guides/collectors/sitehost-case-study/ }

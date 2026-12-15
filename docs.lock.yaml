@@ -6,23 +6,33 @@ sources:
   mcp_tools:
     repo: dunatron/new_talaria
     path: docs/mcp-tools.json
-    sha: 23ecabc90f6e2ac4cd97365e28f458bd47310ade
-    note: 47 tools from new_talaria_server/tool/gen_mcp_tools_doc.dart (current server export; marketing #37 cited 44)
+    sha: 314e6413e
+    note: 54 tools from new_talaria_server/tool/gen_mcp_tools_doc.dart (current server export)
   problem_codes:
     repo: dunatron/new_talaria
     path: new_talaria_server/lib/src/presentation/shared/problem_details.dart
-    sha: 266d4d678
+    sha: 314e6413e
   public_openapi:
-    url: https://api.newtalaria.com/api/v1/openapi.json
-    sha256: 4376f89aba5016bcfaba5de3b96746c762f965f8ea917cb5fec066e835ebc64e
+    repo: dunatron/new_talaria
+    path: api/openapi/v1.yaml
+    sha: 314e6413e
+    sha256: 6b03fdd540e1123eae874faa8fafe2af9c27ab4e0e89ee63b78ca22d5539a9ab
   cli:
     repo: dunatron/new_talaria
     path: cli/internal/cmd
-    sha: 266d4d678
+    sha: 314e6413e
+  sdk_js:
+    repo: newtalaria/talaria-js-sdk
+    path: sdk-options.json
+    sha: 7999b0626a8ed6d9499241a64f2239d569a6eed2
+  sdk_php:
+    repo: newtalaria/talaria-php-sdk
+    path: sdk-options.json
+    sha: 855d5d34072db36b3d4a6b0de3acb028263200cb
   sdk_dart:
     repo: dunatron/talaria-dart-sdk
-    path: packages/talaria/lib/src/config.dart
-    sha: 3eeb49662947
+    path: sdk-options.json
+    sha: 0d505a167970759ea0c55c24fec6fae4ea784dd8
   otlp:
     endpoint: https://ingest-nz1.newtalaria.com/otlp
-platform_sha: cfdd7d03a60da7f5b5f8433611f34d4f745456fb
+platform_sha: 314e6413e

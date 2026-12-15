@@ -9,9 +9,9 @@ A missing, empty, malformed, or wrong-checksum key, or a key of the wrong kind, 
 
 This is true of:
 
-- `@newtalaria/browser`, `@newtalaria/react`, `@newtalaria/nextjs`, and `@newtalaria/node` **0.6.1**
-- `talaria` **0.4.1**, `talaria_flutter` **0.3.1**, `talaria_serverpod` **0.3.3**
-- `talaria/talaria`, `talaria/laravel`, and `talaria/silverstripe` **3.0.3**
+- `@newtalaria/browser`, `@newtalaria/react`, `@newtalaria/nextjs`, and `@newtalaria/node` **0.7.0-dev.0** (npm `dev` channel)
+- `talaria` **0.4.2**, `talaria_flutter` **0.3.2**, `talaria_serverpod` **0.3.4**
+- `talaria/talaria`, `talaria/laravel`, and `talaria/silverstripe` **dev-main**
 
 ## Wrong key kind
 

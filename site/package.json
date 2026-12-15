@@ -10,7 +10,12 @@
     "lint:secrets": "node scripts/secret-lint.mjs",
     "generate": "node scripts/generate-reference.mjs",
     "generate:check": "node scripts/generate-reference.mjs --check",
-    "drift": "node scripts/check-reference-drift.mjs"
+    "drift": "node scripts/check-reference-drift.mjs",
+    "sync:sdk": "node scripts/sync-sdk-facts.mjs",
+    "sync:sdk:check": "node scripts/sync-sdk-facts.mjs --check",
+    "lint:terms": "node scripts/validate-terms.mjs",
+    "lint:versions": "node scripts/check-sdk-versions.mjs",
+    "mcp:bundle": "node scripts/mcp-bundle.mjs"
   },
   "dependencies": {
     "geist": "1.5.1",

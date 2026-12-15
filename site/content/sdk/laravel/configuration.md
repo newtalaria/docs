@@ -1,6 +1,6 @@
 ---
 title: Laravel configuration
-description: Environment variables and the browser script for talaria/laravel 3.0.3.
+description: Environment variables and the browser script for talaria/laravel dev-main.
 section: sdk
 order: 101
 ---
