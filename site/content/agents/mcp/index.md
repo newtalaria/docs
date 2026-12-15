@@ -7,7 +7,7 @@ order: 40
 
 MCP uses **OAuth** or a **personal token** from **Settings › Integrations**. API keys (`tal_pk_…` or `tal_sk_…`) never work on `/mcp`. A personal token lasts 30 days, 90 days, or until you revoke it. Treat it as a secret. Install scopes are `mcp:read mcp:setup mcp:operate`; `mcp:keys` is off by default (add it only when the agent must handle secret or collector keys).
 
-The generated catalogue of the current server export is [MCP tools](/reference/mcp-tools/) (54 tools). Hosted URL: `https://api.newtalaria.com/mcp`. Transport is Streamable HTTP. The default protocol is `2026-07-28`. The dashboard and these snippets use the read-only project-scoped URL:
+The generated catalogue of the current server export is [MCP tools](/reference/mcp-tools/) (54 tools). Hosted URL: `https://api.newtalaria.com/mcp`. Transport is Streamable HTTP. The default protocol is `2026-07-28`, which is stateless: there is no `initialize` handshake or session id, every request carries its version in the `MCP-Protocol-Version` header, and `server/discover` lists the versions and capabilities. Clients that start with `initialize` (Cursor, claude.ai) get a legacy version, newest `2025-11-25`. The dashboard and these snippets use the read-only project-scoped URL:
 
 ```
 https://api.newtalaria.com/mcp/{org}/{project}?readonly=true
@@ -51,4 +51,4 @@ LLM calls: `search_llm_calls`, `get_llm_conversation`, `llm_cost_summary`.
 
 Resources include `talaria://docs/{path}`, `talaria://setup/recipes/{stack}`, `talaria://project/{id}/setup`, and `talaria://issue/{issueId}`.
 
-Protocol versions advertised: `2026-07-28`, `2025-11-25`, `2025-06-18`, `2025-03-26`.
+Protocol versions served: `2026-07-28` (stateless, via `server/discover`), and the legacy `initialize` versions `2025-11-25`, `2025-06-18`, `2025-03-26`. `initialize` never answers `2026-07-28`.

@@ -1,62 +1,45 @@
 # Contributing to Talaria docs
 
-## Frontmatter
+Author pages in `site/content/`. There is no other source tree.
 
-Every page needs:
+## Frontmatter
 
 ```yaml
 ---
-title: Flutter SDK
-description: Install talaria_flutter, bootstrap with runZonedApp, capture errors and routes.
-sdk: flutter          # required on SDK pages
-package: talaria_flutter  # install hubs
-tags: [flutter, dart, install]
-# related: [sdk/dart/README.md, get-started/project-settings.md]
+title: Node.js
+description: Install @newtalaria/node and send your first error.
+section: sdk
+order: 50
 ---
 ```
 
-## SDK guide shape
+## SDK quickstart template
 
-Every public SDK folder (`sdk/<id>/`) has these pages:
+Every SDK quickstart (`site/content/sdk/**/index.md`) uses these headings, in this order, so people and agents find the same thing in the same place:
 
-| File | Opens with | Search words in the title, tags, and h2s |
-| --- | --- | --- |
-| `README.md` | Quick setup, then What you can do | `install`, `init` |
-| `tracing.md` | What Project settings turns on, then each automatic integration | `instrumentation`, `tracing` |
-| `errors.md` | capture, logs, breadcrumbs, user | `errors`, `logs`, `breadcrumbs` |
-| `configuration.md` | release, sampling, then Analytics and Feature flags | `analytics`, `feature-flags` |
+1. Prerequisites and versions
+2. Install
+3. Initialise
+4. Check it worked
+5. What you can turn on
+6. Keys
+7. Troubleshooting
+8. Next steps
 
-Browser packages also use h2s for Session replay, Heatmaps, Web Vitals, and Consent on `configuration.md`, with a `replay` tag. Laravel and Silverstripe document the injected `@newtalaria/browser` script there.
+## Generated facts
 
-The hub keeps these headings so `search_docs` for `install` and `init` still lands on the README:
+Don't type facts that have a source:
 
-1. Quick setup
-2. What you can do
-3. Install
-4. Initialization
-5. App init vs Project settings
-6. API key
-7. Verification
-8. Related docs
+- **Option tables** live between `<!-- generated:sdk-options <source> <package> -->` markers and come from each SDK repo's `sdk-options.json`. Change the SDK, bump the SHA in `docs.lock.yaml`, run `npm run sync:sdk && npm run generate`.
+- **Reference pages** (MCP tools, errors, OpenAPI, CLI, SDK options) are generated from `_data/reference/`.
 
-Put the words an agent types in the title, the manifest `tags`, and an h2. Body text alone ranks last. Set manifest `sdk` to the filter value (`javascript`, `react`, `nextjs`, `node`, `php`, `laravel`, `silverstripe`, `dart`, `flutter`, `serverpod`). Write calls from that package's public API.
+## The validator
 
-## Callouts
+`npm run lint:terms` fails on:
 
-Use GitHub admonitions:
-
-```markdown
-> [!NOTE]
-> Helpful context.
-
-> [!NOTE]
-> `tal_pk_prod_nz1_…` keys are public client ingest credentials (browser/mobile safe).
-```
-
-## Links
-
-Prefer relative `.md` links inside this repo. Site URLs under `/next-docs/...` are derived from paths (drop `README.md`, drop `.md`).
-
-## Manifest
-
-Add every public page to `manifest.yaml` with `id`, `path`, `title`, `description`, and optional `sdk` / `tags` / `package`.
+- removed MCP tool names and v1 terms (`search_events`, `search_traces`, `search_logs`, `search_metrics`, `get_project_stats`, `list_docs`) and the `mcp:write` scope;
+- an MCP protocol version that the server's tool export doesn't advertise;
+- the stale "gRPC not supported" claim;
+- "leave `url` unset" guidance with no note for the local stack;
+- an SDK quickstart missing a template heading;
+- an install command that pins a typed version for a package that has a dev channel. Install lines use `@dev` (npm) and `dev-main` (Composer) until GA.

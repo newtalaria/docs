@@ -17,7 +17,7 @@ The MCP tool `update_project_settings` can change the same fields when the grant
 
 ## Defaults that still live in the SDK
 
-Init still takes a key, an optional `release`, and an optional `minLevel`. Leave `url` unset on Talaria Cloud. Long-lived workers (Node, PHP, Dart) may need an explicit reset or flush between jobs — see the [SDK](/sdk/) page for your stack.
+Init still takes a key, an optional `release`, and an optional `minLevel`. Leave `url` unset on Talaria Cloud. Long-lived workers (Node, PHP, Dart) may need an explicit reset or flush between jobs — see the [SDK](/sdk/) page for your stack. On a local stack or a self-hosted cell, set `url` (or `TALARIA_URL`) to its ingest origin: the key alone points at Talaria Cloud.
 
 ## Releases
 

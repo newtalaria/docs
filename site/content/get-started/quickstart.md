@@ -15,7 +15,7 @@ Install the package for your stack from the [SDK hub](/sdk/), initialise with a 
 - Dart is `talaria` **0.4.1**. Flutter is `talaria_flutter` **0.3.1** (publishable key only). Serverpod is `talaria_serverpod` **0.3.3**.
 - PHP is `talaria/talaria` **3.0.3**. Laravel and Silverstripe are the `talaria/laravel` and `talaria/silverstripe` adapters at the same version.
 
-The API key decides the environment and, on Talaria Cloud, the ingest host. Leave `url` / `TALARIA_URL` unset unless you are self-hosting or the key's cell is `self`.
+The API key decides the environment and, on Talaria Cloud, the ingest host. Leave `url` / `TALARIA_URL` unset unless you are self-hosting or the key's cell is `self`. On a local stack or a self-hosted cell, set `url` (or `TALARIA_URL`) to its ingest origin: the key alone points at Talaria Cloud.
 
 ## 2. CLI
 
