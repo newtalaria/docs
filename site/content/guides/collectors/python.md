@@ -22,7 +22,6 @@ export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Bearer ${TALARIA_API_KEY}"
 
 `TALARIA_API_KEY` must be a **secret** key (`tal_sk_<env>_<cell>_…`) when you send logs (`logs:write`). Leave the placeholder in the shell; do not commit a real key. This recipe uses OTLP/HTTP (`http/protobuf`). For OTLP/gRPC (traces, metrics, and logs), see [OTLP/gRPC](/guides/collectors/otlp-grpc/) and `talaria collector init --protocol grpc`. The endpoint is the OTLP **base** URL; the SDK or collector appends `/v1/traces`, `/v1/logs`, and `/v1/metrics`.
 
-
 ## Install and run
 
 Install the distro and exporter, then start the app under the instrumenter:
@@ -33,8 +32,33 @@ opentelemetry-bootstrap -a install
 opentelemetry-instrument python app.py
 ```
 
+`opentelemetry-bootstrap` installs `opentelemetry-instrumentation-logging`, which sends standard `logging` records as OTel logs. Leave `OTEL_PYTHON_LOGGING_AUTO_INSTRUMENTATION_ENABLED` unset: current distros ignore it, and with it set no logs arrived in our check.
+
+A minimal app with one span and one log:
+
+```python
+import logging
+from opentelemetry import trace
+
+tracer = trace.get_tracer("guide")
+with tracer.start_as_current_span("otel-guide-check"):
+    logging.getLogger("guide").warning("otel guide python log")
+```
+
 `talaria init --stack python` writes the environment and prints `opentelemetry-instrument python app.py` as the next command. It does not pin a distro version for you.
 
+## Local stack
+
+On a local Talaria stack, send to the local ingest with a key from a local project:
+
+```bash
+export OTEL_EXPORTER_OTLP_ENDPOINT="http://127.0.0.1:8082/otlp"
+```
+
+A container reaches `127.0.0.1:8082` only with host networking (`--network host`); otherwise use the host's address.
+
 ## Verify
+
+Checked on 15 December 2026 against a local stack (one span and one log arrived in Talaria) with `opentelemetry-distro` 0.67b1 (SDK 1.46.1).
 
 Start the app and send one request. Open **Performance** in the [dashboard](https://one.newtalaria.com) and filter by `service.name` = `your-service`. Logs show under **Logs** once they are on in [project settings](/get-started/project-settings/). Nothing there? Run `talaria verify`, then check the [status codes](/guides/collectors/otlp/#limits-and-status-codes).
