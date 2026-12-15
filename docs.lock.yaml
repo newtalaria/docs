@@ -24,15 +24,15 @@ sources:
   sdk_js:
     repo: newtalaria/talaria-js-sdk
     path: sdk-options.json
-    sha: 04d5f4aa8725b26d48fefcf0dfcda3645fb8a9ce
+    sha: 7999b0626a8ed6d9499241a64f2239d569a6eed2
   sdk_php:
     repo: newtalaria/talaria-php-sdk
     path: sdk-options.json
-    sha: 48a5debfd94287716b2667749f158c977e18424b
+    sha: 855d5d34072db36b3d4a6b0de3acb028263200cb
   sdk_dart:
     repo: dunatron/talaria-dart-sdk
     path: sdk-options.json
-    sha: f96397f532fec88658ec886a90beb6be462d649a
+    sha: 0d505a167970759ea0c55c24fec6fae4ea784dd8
   otlp:
     endpoint: https://ingest-nz1.newtalaria.com/otlp
 platform_sha: 314e6413e

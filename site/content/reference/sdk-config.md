@@ -39,12 +39,13 @@ Package: `@newtalaria/browser`. Full page: [configuration](/sdk/javascript/confi
 | `remoteConfig` | `boolean` | `true` |  | Fetch the project policy (sampling, tracing, analytics). `false` skips the fetch and the SDK sends errors only. Default `true`. |
 | `replaysErrorAfterMs` | `number` | `15000` |  | How long to keep uploading after an error-sample hit (ms). - Default `15000` (~15s): cheap error clip, then finish and return to buffer mode. - `0`: Sentry-like — continue until the 5-minute max duration or page unload. |
 | `scrubFields` | `string[]` | `[]` |  | Extra key names whose values are replaced with `[Filtered]` in tags, extra and breadcrumb data, on top of the built-in list (password, token, secret, authorization, cookie, card fields…). Case and separators are ignored and a key that ends with a name matches. Default `[]`. |
-| `serviceName` | `string` | `browser` |  | `service.name` on events and spans (C09). Default `browser`. |
+| `serviceName` | `string` | `browser` |  | `service.name` on events, analytics and spans (C09). Default `browser`. |
+| `serviceVersion` | `string` | `the` |  | `service.version` on events, analytics and spans. Default: the release. |
 | `tags` | `Record&lt;string, string>` |  |  | Tags merged into every captured event (per-call tags win on key conflict). |
 | `url` | `string` |  | TALARIA_URL | Ingest origin override. When omitted, the SDK derives `https://ingest-&lt;cell>.newtalaria.com` from the `tal_pk_` key. |
 | `userId` | `string` |  |  | Optional app user id attached to events / replay start. |
 
-Generated from `sdk-options.json` in [newtalaria/talaria-js-sdk](https://github.com/newtalaria/talaria-js-sdk/blob/04d5f4aa8725b26d48fefcf0dfcda3645fb8a9ce/sdk-options.json).
+Generated from `sdk-options.json` in [newtalaria/talaria-js-sdk](https://github.com/newtalaria/talaria-js-sdk/blob/7999b0626a8ed6d9499241a64f2239d569a6eed2/sdk-options.json).
 
 ## Node.js and Next.js server
 
@@ -67,11 +68,12 @@ Package: `@newtalaria/node`. Full page: [configuration](/sdk/javascript/node/con
 | `requestTimeoutMs` | `number` | `10000` |  | Abort a single ingest request after this many ms. Default 10000. |
 | `scrubFields` | `string[]` | `[]` |  | Extra key names whose values are replaced with `[Filtered]` in tags, extra and breadcrumb data, on top of the built-in list (password, token, secret, authorization, cookie, card fields…). Case and separators are ignored and a key that ends with a name matches. Default `[]`. |
 | `serviceName` | `string` |  | TALARIA_SERVICE_NAME | `service.name` on spans. Falls back to `TALARIA_SERVICE_NAME`, `OTEL_SERVICE_NAME`, then `node`. |
+| `serviceVersion` | `string` |  | TALARIA_SERVICE_VERSION | `service.version` on events, analytics and spans. Falls back to `TALARIA_SERVICE_VERSION`, then the release. |
 | `tags` | `Record&lt;string, string>` |  |  |  |
 | `url` | `string` |  | TALARIA_URL | Ingest origin. When omitted, the SDK derives `https://ingest-&lt;cell>.newtalaria.com` from the API key. A `self` cell requires this or `TALARIA_URL`. |
 | `userId` | `string` |  |  |  |
 
-Generated from `sdk-options.json` in [newtalaria/talaria-js-sdk](https://github.com/newtalaria/talaria-js-sdk/blob/04d5f4aa8725b26d48fefcf0dfcda3645fb8a9ce/sdk-options.json).
+Generated from `sdk-options.json` in [newtalaria/talaria-js-sdk](https://github.com/newtalaria/talaria-js-sdk/blob/7999b0626a8ed6d9499241a64f2239d569a6eed2/sdk-options.json).
 
 ## Next.js edge runtime
 
@@ -83,12 +85,13 @@ Package: `@newtalaria/nextjs/edge`. Full page: [configuration](/sdk/javascript/n
 | `commitSha` | `string` |  | TALARIA_COMMIT_SHA |  |
 | `release` | `string` |  | TALARIA_RELEASE |  |
 | `scrubFields` | `string[]` | `[]` |  | Extra key names whose values are replaced with `[Filtered]` in tags, extra and breadcrumb data, on top of the built-in list (password, token, secret, authorization, cookie, card fields…). Case and separators are ignored and a key that ends with a name matches. Default `[]`. |
-| `serviceName` | `string` | `unset` | TALARIA_SERVICE_NAME | Service name on edge events (the `service` tag). Falls back to `TALARIA_SERVICE_NAME`, then `OTEL_SERVICE_NAME`. Default unset. |
+| `serviceName` | `string` |  | TALARIA_SERVICE_NAME | `service.name` on edge events. Falls back to `TALARIA_SERVICE_NAME`, then `OTEL_SERVICE_NAME`, then `edge`. |
+| `serviceVersion` | `string` | `the` | TALARIA_SERVICE_VERSION | `service.version` on edge events. Default: the release. |
 | `tags` | `Record&lt;string, string>` |  |  |  |
 | `url` | `string` |  | TALARIA_URL | Ingest origin. When omitted, the SDK derives `https://ingest-&lt;cell>.newtalaria.com` from the API key. A `self` cell requires this or `TALARIA_URL`. |
 | `userId` | `string` |  |  |  |
 
-Generated from `sdk-options.json` in [newtalaria/talaria-js-sdk](https://github.com/newtalaria/talaria-js-sdk/blob/04d5f4aa8725b26d48fefcf0dfcda3645fb8a9ce/sdk-options.json).
+Generated from `sdk-options.json` in [newtalaria/talaria-js-sdk](https://github.com/newtalaria/talaria-js-sdk/blob/7999b0626a8ed6d9499241a64f2239d569a6eed2/sdk-options.json).
 
 ## PHP, Laravel and Silverstripe
 
@@ -100,7 +103,8 @@ Package: `talaria/talaria`. Full page: [configuration](/sdk/php/configuration/).
 | `url` | `string` | `from the key` | TALARIA_URL | Ingest origin. Set it for the local stack or a self-hosted cell. |
 | `release` | `string` | `CI commit, then none` | TALARIA_RELEASE | Release name, &lt;service>@&lt;sha7> by default from CI variables. |
 | `commitSha` | `string` | `from CI` | TALARIA_COMMIT_SHA | Commit for the release when release is not set. |
-| `serviceName` | `string` | `php` | TALARIA_SERVICE_NAME (then OTEL_SERVICE_NAME) | service.name on spans. |
+| `serviceName` | `string` | `php` | TALARIA_SERVICE_NAME (then OTEL_SERVICE_NAME) | service.name on events, analytics and spans. |
+| `serviceVersion` | `string` | `the release` | TALARIA_SERVICE_VERSION | service.version on events, analytics and spans. |
 | `minLevel` | `string\|SeverityLevel` | `debug` |  | Lowest severity the SDK sends. |
 | `loggers` | `array&lt;string, array{minLevel?, tags?}>` | `[]` |  | Named logger presets for Talaria::logger(name). |
 | `tags` | `array&lt;string, string>` | `[]` |  | Tags on every event. |
@@ -116,7 +120,7 @@ Package: `talaria/talaria`. Full page: [configuration](/sdk/php/configuration/).
 | `anonymousId` | `string\|null` |  |  | Visitor id for analytics. |
 | `sessionId` | `string\|null` |  |  | Session id on every event. |
 
-Generated from `sdk-options.json` in [newtalaria/talaria-php-sdk](https://github.com/newtalaria/talaria-php-sdk/blob/48a5debfd94287716b2667749f158c977e18424b/sdk-options.json).
+Generated from `sdk-options.json` in [newtalaria/talaria-php-sdk](https://github.com/newtalaria/talaria-php-sdk/blob/855d5d34072db36b3d4a6b0de3acb028263200cb/sdk-options.json).
 
 The project policy controls `sampleRate`, `enableTracing`, `tracesSampleRate`, `enableAnalytics`; passing them in init has no effect.
 
@@ -130,7 +134,8 @@ Package: `talaria`. Full page: [configuration](/sdk/dart/configuration/).
 | `url` | `String?` | `from the key` | TALARIA_URL (env or --dart-define) | Ingest origin. Set it for the local stack or a self-hosted cell. |
 | `release` | `String?` | `CI commit, then none` | TALARIA_RELEASE | Release name, &lt;service>@&lt;sha7> by default from CI variables. |
 | `commitSha` | `String?` | `from CI` | TALARIA_COMMIT_SHA | Commit for the release when release is not set. |
-| `serviceName` | `String?` | `dart or flutter` | TALARIA_SERVICE_NAME (then OTEL_SERVICE_NAME) | service.name on spans. |
+| `serviceName` | `String?` | `dart or flutter` | TALARIA_SERVICE_NAME (then OTEL_SERVICE_NAME) | service.name on events, analytics and spans. |
+| `serviceVersion` | `String?` | `the release` | TALARIA_SERVICE_VERSION | service.version on events, analytics and spans. |
 | `minLevel` | `SeverityLevel or String` | `debug` |  | Lowest severity the SDK sends. |
 | `loggers` | `Map&lt;String, LoggerPreset>` | `{}` |  | Named logger presets for Talaria.logger(name). |
 | `tags` | `Map&lt;String, String>` | `{}` |  | Tags on every event. |
@@ -146,4 +151,4 @@ Package: `talaria`. Full page: [configuration](/sdk/dart/configuration/).
 | `scrubFields` | `List&lt;String>` | `[]` |  | Extra key names whose values become [Filtered] in tags, extra and breadcrumbs, on top of the built-in list. Case and separators are ignored; a key that ends with a name matches. |
 | `offlineBufferSize` | `int?` | `off (Flutter: 100)` |  | Events kept in storage while the device is offline and sent on the next successful flush (at most 24 hours old). talaria_flutter turns it on with SharedPreferences storage. |
 
-Generated from `sdk-options.json` in [dunatron/talaria-dart-sdk](https://github.com/dunatron/talaria-dart-sdk/blob/f96397f532fec88658ec886a90beb6be462d649a/sdk-options.json).
+Generated from `sdk-options.json` in [dunatron/talaria-dart-sdk](https://github.com/dunatron/talaria-dart-sdk/blob/0d505a167970759ea0c55c24fec6fae4ea784dd8/sdk-options.json).

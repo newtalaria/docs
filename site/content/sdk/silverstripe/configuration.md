@@ -14,7 +14,8 @@ order: 111
 | `url` | `string` | `from the key` | TALARIA_URL | Ingest origin. Set it for the local stack or a self-hosted cell. |
 | `release` | `string` | `CI commit, then none` | TALARIA_RELEASE | Release name, &lt;service>@&lt;sha7> by default from CI variables. |
 | `commitSha` | `string` | `from CI` | TALARIA_COMMIT_SHA | Commit for the release when release is not set. |
-| `serviceName` | `string` | `php` | TALARIA_SERVICE_NAME (then OTEL_SERVICE_NAME) | service.name on spans. |
+| `serviceName` | `string` | `php` | TALARIA_SERVICE_NAME (then OTEL_SERVICE_NAME) | service.name on events, analytics and spans. |
+| `serviceVersion` | `string` | `the release` | TALARIA_SERVICE_VERSION | service.version on events, analytics and spans. |
 | `minLevel` | `string\|SeverityLevel` | `debug` |  | Lowest severity the SDK sends. |
 | `loggers` | `array&lt;string, array{minLevel?, tags?}>` | `[]` |  | Named logger presets for Talaria::logger(name). |
 | `tags` | `array&lt;string, string>` | `[]` |  | Tags on every event. |
@@ -30,7 +31,7 @@ order: 111
 | `anonymousId` | `string\|null` |  |  | Visitor id for analytics. |
 | `sessionId` | `string\|null` |  |  | Session id on every event. |
 
-Generated from `sdk-options.json` in [newtalaria/talaria-php-sdk](https://github.com/newtalaria/talaria-php-sdk/blob/48a5debfd94287716b2667749f158c977e18424b/sdk-options.json).
+Generated from `sdk-options.json` in [newtalaria/talaria-php-sdk](https://github.com/newtalaria/talaria-php-sdk/blob/855d5d34072db36b3d4a6b0de3acb028263200cb/sdk-options.json).
 
 The project policy controls `sampleRate`, `enableTracing`, `tracesSampleRate`, `enableAnalytics`; passing them in init has no effect.
 <!-- /generated:sdk-options -->
