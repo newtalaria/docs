@@ -16,7 +16,7 @@ A collector sits next to your app, tails logs or scrapes metrics, and exports **
 | Kubernetes | [Kubernetes](/guides/collectors/kubernetes/) |
 | SiteHost PHP containers | [SiteHost containers](/guides/collectors/sitehost/) |
 | SiteHost case study (verification, assumptions, limits) | [SiteHost case study](/guides/collectors/sitehost-case-study/) |
-| Python, FastAPI, Java, Go, or .NET without a Talaria SDK | The [OpenTelemetry quickstarts](/guides/) |
+| Python, FastAPI, Java, Go, .NET or Ruby without a Talaria SDK | [Python](/guides/collectors/python/), [FastAPI](/guides/collectors/fastapi/), [Java](/guides/collectors/java/), [Go](/guides/collectors/go/), [.NET](/guides/collectors/dotnet/), [Ruby](/guides/collectors/ruby/) |
 
 ## Rules that apply everywhere
 

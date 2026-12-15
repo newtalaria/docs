@@ -25,6 +25,7 @@ These stacks do not have an official Talaria SDK. Point the upstream OpenTelemet
 - [Java](/guides/collectors/java/)
 - [Go](/guides/collectors/go/)
 - [.NET](/guides/collectors/dotnet/)
+- [Ruby](/guides/collectors/ruby/)
 
 If you already export OTLP, change only the endpoint, protocol, and headers — see [OTLP/HTTP](/guides/collectors/otlp/) or [OTLP/gRPC](/guides/collectors/otlp-grpc/) when you need gRPC.
 
@@ -55,6 +56,7 @@ Structured search, QuerySpec, and read-only SQL across signals:
 - [Feature flags](/guides/feature-flags/)
 - [Runtime](/guides/runtime/)
 - [Source maps](/guides/source-maps/)
+- [GitHub Actions](/guides/github-actions/)
 - [Cookie banners](/guides/cookie-banners/)
 
 ## Related

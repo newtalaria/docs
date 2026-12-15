@@ -23,3 +23,5 @@ The `@newtalaria/nextjs` plugin can create a release and upload `.next/static` m
 ## Official SDK CI defaults
 
 PHP and Laravel send `<ref>@<shortsha>` from GitHub Actions or GitLab when `TALARIA_RELEASE` is unset. Next.js inlines `NEXT_PUBLIC_TALARIA_RELEASE` and `NEXT_PUBLIC_TALARIA_COMMIT_SHA` from well-known CI variables.
+
+On GitHub, `talaria init --ci github` writes the full release workflow; see [GitHub Actions](/guides/github-actions/).

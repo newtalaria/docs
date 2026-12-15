@@ -36,7 +36,7 @@ See the [CLI](/cli/) and [Ingest API](/reference/ingest-api/).
 
 JavaScript maps and Dart or Flutter symbols attach to the release name. The Next.js plugin uploads maps at build time when `TALARIA_RELEASE_KEY` is set. Otherwise use `talaria sourcemaps upload` (Go CLI) or `npx talaria source-maps upload` (`@newtalaria/cli`). Details: [Source maps](/guides/source-maps/) and [Next.js](/sdk/javascript/nextjs/).
 
-There is no published `newtalaria/release` GitHub Action. Call the CLI from your existing workflow.
+On GitHub, `talaria init --ci github` writes the whole release workflow. See [GitHub Actions](/guides/github-actions/).
 
 ## Related
 
