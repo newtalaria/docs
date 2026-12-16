@@ -18,6 +18,7 @@
     "mcp:bundle": "node scripts/mcp-bundle.mjs"
   },
   "dependencies": {
+    "@newtalaria/browser": "^0.6.1",
     "geist": "1.5.1",
     "github-slugger": "2.0.0",
     "gray-matter": "4.0.3",
